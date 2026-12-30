@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
       - run: cargo fmt --manifest-path rust/desktop/Cargo.toml --check
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         id: cache
         with:
           path: |
@@ -39,7 +39,19 @@ jobs:
             ~/.cargo/registry
             rust/desktop/target
           key: mac-v1-x86_64-${{ hashFiles('rust/desktop/Cargo.lock') }}
-      - run: bash macos/package.sh
+      - name: Build both architectures
+        working-directory: rust/desktop
+        run: |
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$GITHUB_WORKSPACE=/pawly"
+          cargo build --locked --release --target aarch64-apple-darwin --target x86_64-apple-darwin
+      - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/desktop/target
+          key: mac-v2-universal-${{ hashFiles('rust/desktop/Cargo.lock') }}
+      - run: bash macos/package.sh rust/desktop/target/{aarch64,x86_64}-apple-darwin/release/pawly
       - uses: actions/upload-artifact@v4
         with:
           name: Pawly-macOS-universal
@@ -48,6 +60,7 @@ jobs:
       - name: Test the packaged app
         timeout-minutes: 5
         run: |
+          mkdir -p "$RUNNER_TEMP/PawlyDisk"
           hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/PawlyDisk" out/*.dmg
           export PAWLY_DIR="$PWD/build/mac-smoke"
           "$RUNNER_TEMP/PawlyDisk/Pawly.app/Contents/MacOS/pawly" --smoke --yarn

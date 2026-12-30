@@ -17,7 +17,7 @@ fi
 bin="$app/Contents/MacOS/pawly"
 lipo -create "$@" -output "$bin"
 chmod 755 "$bin"
-lipo -verify_arch arm64 x86_64 "$bin"
+lipo "$bin" -verify_arch arm64 x86_64
 for size in 16 32 128 256 512; do
     for scale in 1 2; do
         px=$((size*scale))
