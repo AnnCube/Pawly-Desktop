@@ -1666,10 +1666,14 @@ impl Studio {
             if self.gnome {
                 ui.weak(c.l("ui.gnomeExtension"));
             } else {
-                ui.weak(
-                    c.l("cursor.shortcut")
-                        .replace("{keys}", "Ctrl + Alt + Shift + C"),
-                );
+                ui.weak(c.l("cursor.shortcut").replace(
+                    "{keys}",
+                    if cfg!(target_os = "macos") {
+                        "Control + Option + Shift + C"
+                    } else {
+                        "Ctrl + Alt + Shift + C"
+                    },
+                ));
             }
             ui.separator();
             title(ui, c.l("look.title"));
@@ -2069,6 +2073,10 @@ fn motion_controls(ui: &mut Ui, c: &Config, v: &mut Value) {
 }
 
 fn wheel_controls(ui: &mut Ui, c: &Config, v: &mut Value) -> Option<usize> {
+    #[cfg(target_os = "macos")]
+    if !unix::mac::wheel_active() {
+        ui.label(c.l("ui.macScroll"));
+    }
     let wheel = motion(v).wheel;
     if let Some(x) = parameter(
         ui,

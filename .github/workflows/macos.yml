@@ -8,9 +8,12 @@ permissions:
 env:
   MACOSX_DEPLOYMENT_TARGET: '12.0'
   CARGO_TERM_COLOR: never
+concurrency:
+  group: macos-preview-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-latest
     strategy:
       fail-fast: false
       matrix:
@@ -37,7 +40,7 @@ jobs:
           retention-days: 2
   package:
     needs: build
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -68,7 +71,7 @@ jobs:
             build/mac-smoke/*.json
             build/mac-smoke/*.txt
   tests:
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
       - run: cargo fmt --manifest-path rust/desktop/Cargo.toml --check

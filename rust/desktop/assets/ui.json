@@ -1,4 +1,11 @@
 {
+  "ui.macScroll": [
+    "Scroll input unavailable. Check Input Monitoring for Pawly in System Settings, then restart Pawly.",
+    "未收到滚轮事件。请检查系统设置中 Pawly 的「输入监控」权限，然后重启 Pawly。",
+    "スクロールを検出できません。システム設定で Pawly の入力監視を確認し、再起動してください。",
+    "Défilement indisponible. Vérifiez la surveillance de l’entrée dans Réglages Système et relancez Pawly.",
+    "No se detecta el desplazamiento. Comprueba la monitorización de entrada en Ajustes del Sistema y reinicia Pawly."
+  ],
   "ui.gnomePointer": [
     "GNOME Wayland uses the system pointer. Pawly follows it without replacing it.",
     "GNOME Wayland 使用系统光标。猫咪可以跟随它，暂不支持替换光标。",

@@ -119,6 +119,10 @@ extern "C" {
     fn CFRunLoopAddSource(run: Ref, source: Ref, mode: Ref);
     static kCFRunLoopCommonModes: Ref;
 }
+static WHEEL_ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+pub(crate) fn wheel_active() -> bool {
+    WHEEL_ACTIVE.load(Ordering::Relaxed)
+}
 static RESTART: AtomicI32 = AtomicI32::new(0);
 static WHEEL: AtomicI32 = AtomicI32::new(0);
 unsafe extern "C" fn wheel(_: Ref, kind: u32, e: Ref, _: Ref) -> Ref {
@@ -151,6 +155,7 @@ impl Native {
                 if !src.is_null() {
                     CFRunLoopAddSource(CFRunLoopGetCurrent(), src, kCFRunLoopCommonModes);
                     CFRelease(src);
+                    WHEEL_ACTIVE.store(true, Ordering::Relaxed);
                 }
             }
             Self {
@@ -227,6 +232,7 @@ impl Drop for Native {
     fn drop(&mut self) {
         unsafe {
             if !self.tap.is_null() {
+                WHEEL_ACTIVE.store(false, Ordering::Relaxed);
                 CFMachPortInvalidate(self.tap);
                 CFRelease(self.tap)
             }
