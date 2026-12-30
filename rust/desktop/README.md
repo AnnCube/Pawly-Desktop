@@ -43,6 +43,17 @@ cargo test --manifest-path ../Cargo.toml --release --locked
 
 Windows 使用 Rust MSVC 工具链和 Visual C++ 链接器。macOS 需要 Xcode 命令行工具，系统可能需授权输入监控。Linux 的 X11 路径使用 GTK 3、AppIndicator、ALSA、XInput2 和 XFixes。中文显示需要 CJK 字体。
 
+### macOS
+
+使用安装了 Xcode 命令行工具和 Rust 的 Mac。在仓库根目录运行下列命令，即可生成 `out/Pawly-0.2.0-macOS-universal.dmg`。脚本使用 lipo 合并 Apple Silicon 和 Intel 可执行文件，完成临时签名后校验应用与磁盘映像。
+
+```bash
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+bash macos/package.sh
+```
+
+从 DMG 把应用复制到「应用程序」后再启用登录启动，避免保存临时挂载路径。默认设置目录为 `~/Library/Application Support/Pawly`。从菜单栏肉垫退出应用，再移除 Pawly.app 即可卸载。若启用了登录启动，请先在设置中关闭该选项。
+
 ### Fedora 44
 
 在仓库根目录执行以下命令。安装生成的 RPM 后，[按说明启用扩展](../../README.md#在-fedora-44-上运行预览版)。
@@ -62,4 +73,4 @@ sudo dnf install ./out/pawly-0.2.0-1.fc44.x86_64.rpm
 - 共用部分在 main.rs、studio.rs、config.rs、shell.rs 和 render.rs，覆盖窗口与设置、样式、动画、托盘菜单、毛球物理、声音调度和配置存取。
 - win.rs 处理 Win32 鼠标原始输入、最近输入时间、快捷键、Core Audio、全屏状态和光标替换。只更换普通箭头和后台忙碌箭头，退出时恢复系统方案。使用独立守护进程处理异常退出。
 - unix.rs 和 unix/ 下的适配层处理 X11、Core Graphics、快捷键、鼠标和桌面光标浮层。浮层无法完整复现 Windows 只替换箭头的行为。系统音量变化、忙碌指针、菜单缩小及全屏检测目前仅在 Windows 实现。
-- Windows 已运行验证。Fedora 44 在 GNOME Shell 50.7 虚拟 Wayland 会话中验证，关闭了 XWayland。macOS 仍需原生构建和交互验证。
+- Windows 已运行验证。Fedora 44 在 GNOME Shell 50.7 虚拟 Wayland 会话中验证，关闭了 XWayland。macOS 使用 AppKit 管理窗口层级和工作区，使用 NSSound 播放声音。触控板滚动、跨桌面显示、登录启动和菜单栏交互仍需实体 Mac 验证。

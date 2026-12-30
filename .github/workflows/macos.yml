@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     strategy:
       fail-fast: false
       matrix:
@@ -40,7 +40,7 @@ jobs:
           retention-days: 2
   package:
     needs: build
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -71,9 +71,10 @@ jobs:
             build/mac-smoke/*.json
             build/mac-smoke/*.txt
   tests:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - run: cargo fmt --manifest-path rust/desktop/Cargo.toml --check
       - run: cargo test --locked --manifest-path rust/Cargo.toml
       - run: cargo test --locked --manifest-path rust/desktop/Cargo.toml
+        if: always()

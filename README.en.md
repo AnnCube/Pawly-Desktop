@@ -22,6 +22,14 @@ Closing the settings window leaves your cat on the desktop. Click the tray icon 
 
 To update, quit Pawly from the tray and run the new installer. Uninstalling through **Windows Settings → Apps** keeps your settings and saved styles. If you have the portable version, run `Pawly.exe` directly.
 
+## macOS preview
+
+The universal DMG targets macOS 12 and later on Apple Silicon and Intel Macs with Metal. [Build it from source](rust/desktop/README.md#macos) or download the `Pawly-macOS-universal` artifact from a [macOS preview build](https://github.com/AnnCube/Pawly-Desktop/actions?query=branch%3Amacos-preview). GitHub requires sign-in for build artifacts.
+
+1. Extract the ZIP, open the DMG and drag Pawly into Applications. Eject the disk image before launching Pawly. This preview uses an ad hoc signature and has no Apple notarization. macOS may block it.
+2. Click the paw in the menu bar for settings, styles, yarn and Quit. Closing settings keeps the cat running. Use **Control + Option + Shift + C** to toggle visibility.
+3. If scrolling or the shortcut does not work, check **Input Monitoring** for Pawly in your Mac’s privacy settings and restart Pawly. Typing detection uses an event count. Pawly does not record what you type.
+
 ## Fedora 44 preview
 
 **[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)**
@@ -89,7 +97,7 @@ Install NSIS 3 (tested with 3.13) and add `makensis.exe` to your PATH. From the 
 
 ## Platform support
 
-Windows has been tested end to end. The Fedora 44 preview was tested on a virtual GNOME 50 Wayland desktop with XWayland disabled, including pointer tracking, yarn and the settings window. Other Wayland desktops are currently unsupported. macOS still needs native testing.
+Windows has been tested end to end. The Fedora 44 preview was tested on a virtual GNOME 50 Wayland desktop with XWayland disabled, including pointer tracking, yarn and the settings window. Other Wayland desktops are currently unsupported. The macOS preview still needs hands-on testing on both types of Mac.
 
 For platform differences, configuration paths, and test commands, see the [desktop guide](rust/desktop/README.md) and [Rust engine notes](rust/README.md). Both are in Chinese.
 
