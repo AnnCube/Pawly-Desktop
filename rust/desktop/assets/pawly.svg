@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="fur" x2="0" y2="1">
+      <stop stop-color="#fffefa"/><stop offset=".82" stop-color="#fff4e9"/><stop offset="1" stop-color="#ffdbc9"/>
+    </linearGradient>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#ff9da7"/><stop offset="1" stop-color="#f05073"/>
+    </linearGradient>
+    <g id="toe">
+      <ellipse rx="21" ry="28" fill="url(#pink)" stroke="#d33961" stroke-width="3"/>
+      <ellipse cx="-6" cy="-12" rx="5" ry="7" fill="#fff" opacity=".72" transform="rotate(22)"/>
+    </g>
+  </defs>
+  <path d="M128 34C148 -6 203 7 207 68C249 60 268 132 226 158C255 221 203 258 147 238Q128 231 109 238C53 258 1 221 30 158C-12 132 7 60 49 68C53 7 108 -6 128 34Z" fill="url(#fur)" stroke="#803449" stroke-width="10" stroke-linejoin="round"/>
+  <use href="#toe" transform="translate(90 62) rotate(-13)"/>
+  <use href="#toe" transform="translate(166 62) rotate(13)"/>
+  <use href="#toe" transform="translate(45 113) rotate(-28) scale(.88)"/>
+  <use href="#toe" transform="translate(211 113) rotate(28) scale(.88)"/>
+  <path d="M128 107C159 107 165 133 182 148C221 182 191 226 150 211Q128 203 106 211C65 226 35 182 74 148C91 133 97 107 128 107Z" fill="url(#pink)" stroke="#d33961" stroke-width="4"/>
+  <path d="M104 140Q113 125 126 125" fill="none" stroke="#fff" stroke-width="9" opacity=".7" stroke-linecap="round"/>
+</svg>

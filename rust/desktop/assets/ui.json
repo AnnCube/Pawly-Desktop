@@ -1,0 +1,1451 @@
+{
+  "ui.library": [
+    "Style library",
+    "样式库",
+    "スタイル一覧",
+    "Styles",
+    "Estilos"
+  ],
+  "ui.coat": [
+    "Coat & color",
+    "角色与毛色",
+    "種類と毛色",
+    "Pelage",
+    "Pelaje"
+  ],
+  "ui.face": [
+    "Face & paws",
+    "五官与肉垫",
+    "顔と肉球",
+    "Visage et pattes",
+    "Cara y patas"
+  ],
+  "ui.body": [
+    "Size & shape",
+    "大小与体型",
+    "サイズと体型",
+    "Taille et corps",
+    "Tamaño y cuerpo"
+  ],
+  "ui.extras": [
+    "Accessories",
+    "配饰与描边",
+    "アクセサリー",
+    "Accessoires",
+    "Accesorios"
+  ],
+  "ui.cursor": [
+    "Pointer",
+    "光标样式",
+    "カーソル",
+    "Pointeur",
+    "Puntero"
+  ],
+  "ui.play": [
+    "Play & rest",
+    "玩耍与休息",
+    "遊びと休息",
+    "Jeu et repos",
+    "Juego y descanso"
+  ],
+  "ui.general": [
+    "Preferences",
+    "通用设置",
+    "環境設定",
+    "Préférences",
+    "Preferencias"
+  ],
+  "ui.pet": [
+    "My pet",
+    "我的猫咪",
+    "ペット",
+    "Mon compagnon",
+    "Mi mascota"
+  ],
+  "ui.desktop": [
+    "Desktop",
+    "桌面互动",
+    "デスクトップ",
+    "Bureau",
+    "Escritorio"
+  ],
+  "ui.followCursor": [
+    "Follow cursor",
+    "跟随光标",
+    "カーソル追従",
+    "Suivre le curseur",
+    "Seguir el cursor"
+  ],
+  "ui.enabled": [
+    "Desktop pet",
+    "显示桌面猫咪",
+    "ペットを表示",
+    "Afficher l’animal",
+    "Mostrar mascota"
+  ],
+  "ui.preview": [
+    "Live preview",
+    "实时预览",
+    "プレビュー",
+    "Aperçu",
+    "Vista previa"
+  ],
+  "ui.skidPose": [
+    "Brake",
+    "刹车",
+    "急停止",
+    "Freinage",
+    "Frenar"
+  ],
+  "ui.dizzyPose": [
+    "Dizzy",
+    "眩晕恢复",
+    "めまい",
+    "Vertige",
+    "Mareo"
+  ],
+  "ui.padPose": [
+    "Paw pads",
+    "亮肉垫",
+    "肉球",
+    "Coussinets",
+    "Almohadillas"
+  ],
+  "ui.liftPet": [
+    "Pick up",
+    "拎后颈",
+    "持ち上げ",
+    "Soulever",
+    "Levantar"
+  ],
+  "ui.shakeHead": [
+    "Shake head",
+    "摇摇头",
+    "首を振る",
+    "Secouer",
+    "Sacudir"
+  ],
+  "ui.splitPupils": [
+    "Separate pupil colors",
+    "左右瞳孔单独配色",
+    "左右の瞳孔の色を分ける",
+    "Couleurs des pupilles séparées",
+    "Colores de pupilas separados"
+  ],
+  "ui.leftPupil": [
+    "Left pupil",
+    "左眼瞳孔",
+    "左の瞳孔",
+    "Pupille gauche",
+    "Pupila izquierda"
+  ],
+  "ui.rightPupil": [
+    "Right pupil",
+    "右眼瞳孔",
+    "右の瞳孔",
+    "Pupille droite",
+    "Pupila derecha"
+  ],
+  "ui.swapPupils": [
+    "Swap pupil colors",
+    "交换左右瞳孔颜色",
+    "瞳孔の色を入れ替える",
+    "Inverser les pupilles",
+    "Intercambiar pupilas"
+  ],
+  "ui.splitEyes": [
+    "Separate eye colors",
+    "左右眼单独配色",
+    "左右の目の色を分ける",
+    "Couleurs des yeux séparées",
+    "Colores de ojos separados"
+  ],
+  "ui.leftEye": [
+    "Left eye",
+    "左眼",
+    "左目",
+    "Œil gauche",
+    "Ojo izquierdo"
+  ],
+  "ui.rightEye": [
+    "Right eye",
+    "右眼",
+    "右目",
+    "Œil droit",
+    "Ojo derecho"
+  ],
+  "ui.swapEyes": [
+    "Swap colors",
+    "交换左右眼颜色",
+    "色を入れ替える",
+    "Inverser les couleurs",
+    "Intercambiar colores"
+  ],
+  "ui.eyeSide": [
+    "Left and right are the pet’s own.",
+    "左右以猫咪自身为准",
+    "ペットから見た左右です",
+    "Du point de vue de l’animal",
+    "Desde la perspectiva de la mascota"
+  ],
+  "ui.actions": [
+    "Try an action",
+    "动作预览",
+    "動作の確認",
+    "Animations",
+    "Animaciones"
+  ],
+  "ui.more": [
+    "All actions",
+    "全部动作",
+    "すべての動作",
+    "Tout voir",
+    "Ver todo"
+  ],
+  "ui.reset": [
+    "Reset view",
+    "重置视角",
+    "視点を戻す",
+    "Recentrer",
+    "Restablecer"
+  ],
+  "ui.all": [
+    "All",
+    "全部",
+    "すべて",
+    "Tous",
+    "Todos"
+  ],
+  "ui.built": [
+    "Built-in",
+    "内置",
+    "標準",
+    "Intégrés",
+    "Incluidos"
+  ],
+  "ui.mine": [
+    "My styles",
+    "我的样式",
+    "自作",
+    "Mes styles",
+    "Mis estilos"
+  ],
+  "ui.choose": [
+    "Select a style to use it on your desktop.",
+    "点击样式即可应用到桌面。",
+    "選択するとすぐに反映されます。",
+    "Cliquez pour appliquer un style.",
+    "Elige un estilo para aplicarlo."
+  ],
+  "ui.edit": [
+    "Edit style",
+    "编辑样式",
+    "編集",
+    "Modifier",
+    "Editar estilo"
+  ],
+  "ui.copy": [
+    "Duplicate",
+    "复制",
+    "複製",
+    "Dupliquer",
+    "Duplicar"
+  ],
+  "ui.saved": [
+    "Saved",
+    "已保存",
+    "保存済み",
+    "Enregistré",
+    "Guardado"
+  ],
+  "ui.saving": [
+    "Saving…",
+    "保存中…",
+    "保存中…",
+    "Enregistrement…",
+    "Guardando…"
+  ],
+  "ui.empty": [
+    "Duplicate a style or edit a preset to create your own.",
+    "复制或修改一个内置样式，就会显示在这里。",
+    "標準スタイルを編集して作成できます。",
+    "Modifiez un style pour créer le vôtre.",
+    "Edita un estilo para crear el tuyo."
+  ],
+  "ui.system": [
+    "System arrow",
+    "系统箭头",
+    "標準の矢印",
+    "Flèche système",
+    "Flecha del sistema"
+  ],
+  "ui.marker": [
+    "Custom pointer",
+    "自定义光标",
+    "カスタム",
+    "Personnalisé",
+    "Personalizado"
+  ],
+  "ui.hidden": [
+    "Hide pointer",
+    "隐藏光标",
+    "非表示",
+    "Masqué",
+    "Oculto"
+  ],
+  "ui.mode": [
+    "Pointer mode",
+    "光标模式",
+    "表示方法",
+    "Affichage",
+    "Modo"
+  ],
+  "ui.display": [
+    "On the desktop",
+    "桌面显示",
+    "デスクトップ表示",
+    "Affichage",
+    "Visualización"
+  ],
+  "ui.idle": [
+    "When the mouse is still",
+    "鼠标静止时",
+    "マウス停止時",
+    "Pendant l’absence",
+    "Al estar inactivo"
+  ],
+  "ui.sound": [
+    "Sound",
+    "声音",
+    "サウンド",
+    "Son",
+    "Sonido"
+  ],
+  "ui.start": [
+    "Startup",
+    "启动与快捷键",
+    "起動",
+    "Démarrage",
+    "Inicio"
+  ],
+  "ui.showpads": [
+    "Show paws",
+    "抬爪预览",
+    "肉球を見る",
+    "Voir les pattes",
+    "Ver patas"
+  ],
+  "ui.replace": [
+    "Choose another image",
+    "更换图片",
+    "画像を変更",
+    "Changer l’image",
+    "Cambiar imagen"
+  ],
+  "ui.auto": [
+    "Changes are saved automatically.",
+    "修改后自动保存。",
+    "自動で保存します。",
+    "Enregistrement automatique.",
+    "Guardado automático."
+  ],
+  "ui.cancel": [
+    "Cancel",
+    "取消",
+    "キャンセル",
+    "Annuler",
+    "Cancelar"
+  ],
+  "ui.motion": [
+    "Chase & idle",
+    "追赶与活动",
+    "追跡と待機",
+    "Poursuite et repos",
+    "Carrera y reposo"
+  ],
+  "ui.chase": [
+    "Chase speed",
+    "追赶速度",
+    "追跡速度",
+    "Vitesse",
+    "Velocidad"
+  ],
+  "ui.chaseDistance": [
+    "Chase distance",
+    "开始追赶距离",
+    "追跡開始距離",
+    "Distance de départ",
+    "Distancia inicial"
+  ],
+  "ui.stopDistance": [
+    "Stop distance",
+    "停止追赶距离",
+    "追跡停止距離",
+    "Distance d’arrêt",
+    "Distancia de parada"
+  ],
+  "ui.chaseDistanceHint": [
+    "Stop distance cannot exceed start distance. Both scale with cat size.",
+    "停止距离不能超过开始距离，两者都随猫咪大小缩放。",
+    "停止距離は開始距離以下です。どちらも猫の大きさに比例します。",
+    "La distance d’arrêt ne dépasse pas celle de départ. Les deux varient selon la taille du chat.",
+    "La distancia de parada no supera la inicial. Ambas se ajustan al tamaño del gato."
+  ],
+  "ui.brake": [
+    "Braking distance",
+    "刹车距离",
+    "制動距離",
+    "Freinage",
+    "Frenado"
+  ],
+  "ui.chaseHint": [
+    "100% is the original speed. The cat still speeds up over longer distances.",
+    "100% 为原速。离光标越远，猫咪仍会跑得越快。",
+    "100% が標準です。距離が長いほど速く走ります。",
+    "100 % correspond à la vitesse normale. La distance augmente la vitesse.",
+    "100 % es la velocidad normal. Corre más si está lejos."
+  ],
+  "ui.brakeHint": [
+    "Higher values extend the slide on sharp turns. Set to 0% to disable sliding.",
+    "急转弯时，数值越大滑得越远。设为 0% 可关闭滑行。",
+    "急旋回時の滑る距離です。0% で無効になります。",
+    "Plus la valeur est élevée, plus la glissade dure. 0 % la désactive.",
+    "Un valor alto alarga el derrape. 0 % lo desactiva."
+  ],
+  "ui.roam": [
+    "Start roaming when the pointer stops",
+    "鼠标静止后开始自由活动",
+    "マウス停止後の自由行動",
+    "Début de la promenade",
+    "Inicio del paseo"
+  ],
+  "ui.autoTime": [
+    "Automatic",
+    "自动",
+    "自動",
+    "Automatique",
+    "Automático"
+  ],
+  "ui.fixedTime": [
+    "Fixed delay",
+    "固定时间",
+    "固定時間",
+    "Délai fixe",
+    "Tiempo fijo"
+  ],
+  "ui.wait": [
+    "Wait",
+    "等待时间",
+    "待ち時間",
+    "Attente",
+    "Espera"
+  ],
+  "ui.seconds": [
+    " s",
+    " 秒",
+    " 秒",
+    " s",
+    " s"
+  ],
+  "ui.autoHint": [
+    "6 s normally, 2 s with a yarn ball, 0.6 s while typing without a ball.",
+    "通常等 6 秒，桌面有毛线球时等 2 秒，打字且没有毛线球时等 0.6 秒。",
+    "通常は6秒、毛糸玉がある時は2秒、毛糸玉がなく入力中は0.6秒。",
+    "6 s normalement, 2 s avec une pelote, 0,6 s en tapant sans pelote.",
+    "6 s normalmente, 2 s con ovillo, 0,6 s al escribir sin ovillo."
+  ],
+  "ui.fixedHint": [
+    "Use this delay with or without yarn, including when roaming while typing is enabled.",
+    "有无毛线球都按这个时间等待。开启打字时自由活动后，打字也用这个时间。",
+    "毛糸玉の有無や入力中の自由行動にも適用します。",
+    "Même délai avec ou sans pelote et pendant la saisie si activée.",
+    "Se aplica con o sin ovillo y al escribir si está activado."
+  ],
+  "ui.restoreMotion": [
+    "Restore motion defaults",
+    "恢复本页默认值",
+    "このページをリセット",
+    "Rétablir les réglages",
+    "Restablecer esta página"
+  ],
+  "ui.playHint": [
+    "Choose an idle toy. Change the waiting time under Chase & idle.",
+    "选择自由活动时的玩具。等待时间可在「追赶与活动」中调整。",
+    "待ち時間は「追跡と待機」で設定できます。",
+    "Réglez le délai dans Poursuite et repos.",
+    "Ajusta el tiempo en Carrera y reposo."
+  ],
+  "ui.wheel": [
+    "Roll & dizziness",
+    "滚轮与眩晕",
+    "回転とめまい",
+    "Roulade",
+    "Giros y mareo"
+  ],
+  "ui.rollSpeed": [
+    "Roll speed",
+    "翻滚速度",
+    "回転速度",
+    "Vitesse",
+    "Velocidad"
+  ],
+  "ui.rollPaused": [
+    "Follow cursor is off. Scrolling won’t make the cat roll.",
+    "已关闭跟随光标，滚动页面时猫咪不会翻滚。",
+    "カーソル追従がオフの間はスクロールしても回転しません。",
+    "Suivi désactivé. La molette ne fait plus rouler le chat.",
+    "Seguimiento desactivado. La rueda no hará girar al gato."
+  ],
+  "ui.rollHint": [
+    "100% is the original speed. Faster scrolling still makes the cat roll faster.",
+    "100% 为原速。滚轮滑得越快，猫咪翻滚得越快。",
+    "100% が標準です。速くスクロールすると回転も速くなります。",
+    "100 % est la vitesse normale. La vitesse suit la molette.",
+    "100 % es la velocidad original. La velocidad sigue la rueda."
+  ],
+  "ui.turns": [
+    "Trigger after",
+    "触发眩晕圈数",
+    "発動まで",
+    "Seuil",
+    "Umbral"
+  ],
+  "ui.turnUnit": [
+    " turns",
+    " 圈",
+    " 回転",
+    " tours",
+    " vueltas"
+  ],
+  "ui.duration": [
+    "Dizzy time",
+    "眩晕时间",
+    "めまい時間",
+    "Durée",
+    "Duración"
+  ],
+  "ui.adaptive": [
+    "Scale with turns",
+    "按圈数增加",
+    "回転数に応じる",
+    "Selon les tours",
+    "Según las vueltas"
+  ],
+  "ui.fixedDuration": [
+    "Fixed duration",
+    "固定时长",
+    "固定時間",
+    "Durée fixe",
+    "Duración fija"
+  ],
+  "ui.baseDuration": [
+    "Base duration",
+    "基础时长",
+    "基本時間",
+    "Durée de base",
+    "Duración base"
+  ],
+  "ui.perTurn": [
+    "Per extra roll",
+    "每多一圈增加",
+    "追加1回転ごと",
+    "Par tour en plus",
+    "Por vuelta extra"
+  ],
+  "ui.maxDuration": [
+    "Max dizziness",
+    "最大眩晕时间",
+    "めまいの上限",
+    "Durée maximale",
+    "Mareo máximo"
+  ],
+  "ui.recovery": [
+    "Recovery",
+    "恢复时间",
+    "回復時間",
+    "Récupération",
+    "Recuperación"
+  ],
+  "ui.adaptiveHint": [
+    "Dizziness starts when you stop after {turns} rolls or reach the time limit.",
+    "滚满 {turns} 圈后停滚会眩晕，达到时长上限时立即触发。",
+    "{turns} 回転後に停止するか、上限に達するとめまいが始まります。",
+    "Le vertige débute à l’arrêt après {turns} tours ou dès la durée maximale atteinte.",
+    "El mareo empieza al parar tras {turns} vueltas o al alcanzar el límite."
+  ],
+  "ui.fixedRollHint": [
+    "Dizziness starts as soon as the cat completes {turns} rolls.",
+    "连续滚满 {turns} 圈立即眩晕，时长不再随圈数增加。",
+    "{turns} 回転した時点でめまいが始まります。",
+    "Le vertige commence dès {turns} tours.",
+    "El mareo empieza al completar {turns} vueltas."
+  ],
+  "ui.tryRoll": [
+    "Try rolling",
+    "预览翻滚",
+    "回転を確認",
+    "Roulade",
+    "Ver giro"
+  ],
+  "ui.tryDizzy": [
+    "Try dizziness",
+    "预览眩晕",
+    "めまいを確認",
+    "Vertige",
+    "Ver mareo"
+  ],
+  "routine.natural": [
+    "Natural",
+    "自然活动",
+    "自然",
+    "Naturel",
+    "Natural"
+  ],
+  "routine.custom": [
+    "Customize activities",
+    "自定义概率与时长",
+    "行動を調整",
+    "Personnaliser",
+    "Personalizar"
+  ],
+  "routine.hint": [
+    "Drag or click values. Zero disables an activity. Chances adjust to available activities.",
+    "拖动或点击数值修改。权重为 0 时关闭该行为，概率按当前可用的行为计算。",
+    "ドラッグかクリックで変更。重み 0 は無効。実行できる行動で確率を計算します。",
+    "Cliquez ou glissez. Poids nul pour désactiver. Seules les activités possibles comptent.",
+    "Arrastra o pulsa. Peso 0 desactiva la acción. Solo cuentan las acciones disponibles."
+  ],
+  "routine.activity": [
+    "Activity",
+    "行为",
+    "行動",
+    "Activité",
+    "Actividad"
+  ],
+  "routine.weight": [
+    "Weight",
+    "权重",
+    "重み",
+    "Poids",
+    "Peso"
+  ],
+  "routine.chance": [
+    "Chance",
+    "概率",
+    "確率",
+    "Chance",
+    "Prob."
+  ],
+  "routine.duration": [
+    "Duration",
+    "持续时间",
+    "時間",
+    "Durée",
+    "Duración"
+  ],
+  "routine.walk": [
+    "Wander",
+    "闲逛",
+    "散歩",
+    "Marche",
+    "Paseo"
+  ],
+  "routine.pause": [
+    "Stand still",
+    "驻足观望",
+    "見回す",
+    "Observer",
+    "Observar"
+  ],
+  "routine.sit": [
+    "Sit",
+    "坐下休息",
+    "座る",
+    "Assis",
+    "Sentarse"
+  ],
+  "routine.stretch": [
+    "Stretch",
+    "伸懒腰",
+    "伸び",
+    "Étirement",
+    "Estirarse"
+  ],
+  "routine.paw": [
+    "Lick paw",
+    "舔爪子",
+    "足なめ",
+    "Lécher patte",
+    "Lamer pata"
+  ],
+  "routine.face": [
+    "Wash face",
+    "洗脸",
+    "顔洗い",
+    "Toilette",
+    "Lavarse"
+  ],
+  "routine.scratch": [
+    "Scratch",
+    "挠痒痒",
+    "かく",
+    "Se gratter",
+    "Rascarse"
+  ],
+  "routine.lick": [
+    "Groom",
+    "舔毛",
+    "毛づくろい",
+    "Léchage",
+    "Asearse"
+  ],
+  "routine.toy": [
+    "Play with toy",
+    "原地玩玩具",
+    "おもちゃ",
+    "Jouet",
+    "Juguete"
+  ],
+  "routine.ball": [
+    "Chase yarn",
+    "追毛线球",
+    "毛糸玉",
+    "Pelote",
+    "Ovillo"
+  ],
+  "routine.nap": [
+    "Nap",
+    "睡觉",
+    "昼寝",
+    "Sieste",
+    "Siesta"
+  ],
+  "routine.empty": [
+    "No activities available. The cat will wait.",
+    "当前没有可选行为，猫咪会原地等待。",
+    "行動がないため待機します。",
+    "Aucune activité disponible. Le chat attend.",
+    "Sin actividades. El gato espera."
+  ],
+  "routine.reset": [
+    "Reset activities",
+    "恢复行为默认值",
+    "行動をリセット",
+    "Réinitialiser",
+    "Restablecer"
+  ],
+  "routine.needs": [
+    "Requires a cat, a toy, a ball on screen or naps enabled, respectively.",
+    "梳洗动作仅限猫咪。玩玩具需先选择玩具，追毛线球需先投放毛线球，睡觉需开启小睡。",
+    "猫の毛づくろい、玩具、毛糸玉、昼寝は各設定に従います。",
+    "Toilette réservée au chat. Activez jouet, pelote ou sieste pour les utiliser.",
+    "Aseo solo para gatos. Activa el juguete, el ovillo o la siesta para usarlos."
+  ],
+  "style.snowAmber": [
+    "Ice & Amber",
+    "冰蓝琥珀白猫",
+    "氷と琥珀の白猫",
+    "Glace et ambre",
+    "Hielo y ámbar"
+  ],
+  "ui.oddEyes": [
+    "Odd eyes",
+    "异瞳预设",
+    "オッドアイ",
+    "Yeux vairons",
+    "Heterocromía"
+  ],
+  "odd.classic": [
+    "Classic",
+    "经典异瞳",
+    "クラシック",
+    "Classique",
+    "Clásico"
+  ],
+  "odd.clear": [
+    "Crystal",
+    "清透异瞳",
+    "クリスタル",
+    "Cristal",
+    "Cristal"
+  ],
+  "odd.gem": [
+    "Jewel",
+    "宝石异瞳",
+    "ジュエル",
+    "Joyau",
+    "Joya"
+  ],
+  "odd.forest": [
+    "Forest",
+    "森林异瞳",
+    "森",
+    "Forêt",
+    "Bosque"
+  ],
+  "odd.dream": [
+    "Dream",
+    "梦幻异瞳",
+    "夢",
+    "Rêve",
+    "Sueño"
+  ],
+  "odd.sakura": [
+    "Blossom",
+    "樱花异瞳",
+    "桜",
+    "Fleur de cerisier",
+    "Flor de cerezo"
+  ],
+  "odd.mystic": [
+    "Mystic",
+    "神秘异瞳",
+    "神秘",
+    "Mystique",
+    "Místico"
+  ],
+  "style.silverMist": [
+    "Silver Mist",
+    "清透银虎斑",
+    "銀の霧",
+    "Brume argentée",
+    "Niebla plata"
+  ],
+  "style.gemTux": [
+    "Gem Tuxedo",
+    "宝石燕尾服",
+    "宝石タキシード",
+    "Smoking bleu",
+    "Esmoquin azul"
+  ],
+  "style.forestTabby": [
+    "Woodland",
+    "森林狸花",
+    "森のトラ猫",
+    "Sous-bois",
+    "Bosque"
+  ],
+  "style.lilacDream": [
+    "Lilac Dream",
+    "梦幻丁香猫",
+    "藤色の夢",
+    "Rêve lilas",
+    "Sueño lila"
+  ],
+  "style.sakuraCream": [
+    "Cherry Cream",
+    "樱花奶油猫",
+    "桜クリーム",
+    "Crème sakura",
+    "Crema sakura"
+  ],
+  "style.mysticNoir": [
+    "Eclipse",
+    "神秘玄猫",
+    "月食",
+    "Éclipse",
+    "Eclipse"
+  ],
+  "wear.hat": [
+    "Head",
+    "头顶",
+    "頭",
+    "Tête",
+    "Cabeza"
+  ],
+  "wear.neck": [
+    "Neck",
+    "颈部",
+    "首",
+    "Cou",
+    "Cuello"
+  ],
+  "wear.leftEar": [
+    "Left ear",
+    "左耳",
+    "左耳",
+    "Oreille gauche",
+    "Oreja izquierda"
+  ],
+  "wear.rightEar": [
+    "Right ear",
+    "右耳",
+    "右耳",
+    "Oreille droite",
+    "Oreja derecha"
+  ],
+  "wear.tail": [
+    "Tail",
+    "尾巴",
+    "しっぽ",
+    "Queue",
+    "Cola"
+  ],
+  "wear.clear": [
+    "Remove all",
+    "全部摘下",
+    "すべて外す",
+    "Tout retirer",
+    "Quitar todo"
+  ],
+  "wear.crown": [
+    "Crown",
+    "皇冠",
+    "王冠",
+    "Couronne",
+    "Corona"
+  ],
+  "wear.sprout": [
+    "Sprout",
+    "小草芽",
+    "双葉",
+    "Pousse",
+    "Brote"
+  ],
+  "wear.beret": [
+    "Beret",
+    "贝雷帽",
+    "ベレー帽",
+    "Béret",
+    "Boina"
+  ],
+  "wear.scarf": [
+    "Scarf",
+    "围巾",
+    "マフラー",
+    "Écharpe",
+    "Bufanda"
+  ],
+  "wear.flower": [
+    "Daisy",
+    "小雏菊",
+    "デイジー",
+    "Marguerite",
+    "Margarita"
+  ],
+  "wear.ribbon": [
+    "Ribbon",
+    "丝带结",
+    "リボン",
+    "Ruban",
+    "Lazo"
+  ],
+  "wear.heart": [
+    "Heart",
+    "爱心",
+    "ハート",
+    "Cœur",
+    "Corazón"
+  ],
+  "coat.base": [
+    "Base",
+    "基础",
+    "基本",
+    "Base",
+    "Base"
+  ],
+  "coat.face": [
+    "Face",
+    "头脸",
+    "顔",
+    "Visage",
+    "Cara"
+  ],
+  "coat.body": [
+    "Body",
+    "躯干",
+    "胴体",
+    "Corps",
+    "Cuerpo"
+  ],
+  "coat.legs": [
+    "Legs",
+    "四肢",
+    "脚",
+    "Membres",
+    "Patas"
+  ],
+  "coat.paws": [
+    "Paws",
+    "爪子",
+    "足先",
+    "Pattes",
+    "Patitas"
+  ],
+  "coat.tail": [
+    "Tail",
+    "尾巴",
+    "しっぽ",
+    "Queue",
+    "Cola"
+  ],
+  "coat.head": [
+    "Head base",
+    "头部底色",
+    "頭の地色",
+    "Fond de tête",
+    "Base de cabeza"
+  ],
+  "coat.forehead": [
+    "Forehead",
+    "额头",
+    "額",
+    "Front",
+    "Frente"
+  ],
+  "coat.leftFace": [
+    "Left cheek",
+    "左脸",
+    "左ほほ",
+    "Joue gauche",
+    "Mejilla izq."
+  ],
+  "coat.rightFace": [
+    "Right cheek",
+    "右脸",
+    "右ほほ",
+    "Joue droite",
+    "Mejilla der."
+  ],
+  "coat.muzzle": [
+    "Muzzle",
+    "口鼻周围",
+    "口元",
+    "Museau",
+    "Hocico"
+  ],
+  "coat.leftEar": [
+    "Left outer ear",
+    "左耳外侧",
+    "左耳の外側",
+    "Oreille gauche",
+    "Oreja izq."
+  ],
+  "coat.rightEar": [
+    "Right outer ear",
+    "右耳外侧",
+    "右耳の外側",
+    "Oreille droite",
+    "Oreja der."
+  ],
+  "coat.neck": [
+    "Neck",
+    "颈部",
+    "首",
+    "Cou",
+    "Cuello"
+  ],
+  "coat.chest": [
+    "Chest",
+    "胸口",
+    "胸",
+    "Poitrine",
+    "Pecho"
+  ],
+  "coat.back": [
+    "Back",
+    "背部",
+    "背中",
+    "Dos",
+    "Lomo"
+  ],
+  "coat.belly": [
+    "Belly",
+    "腹部",
+    "お腹",
+    "Ventre",
+    "Vientre"
+  ],
+  "coat.leftForeleg": [
+    "Front left leg",
+    "左前腿",
+    "左前脚",
+    "Avant gauche",
+    "Delantera izq."
+  ],
+  "coat.rightForeleg": [
+    "Front right leg",
+    "右前腿",
+    "右前脚",
+    "Avant droite",
+    "Delantera der."
+  ],
+  "coat.leftHindleg": [
+    "Back left leg",
+    "左后腿",
+    "左後脚",
+    "Arrière gauche",
+    "Trasera izq."
+  ],
+  "coat.rightHindleg": [
+    "Back right leg",
+    "右后腿",
+    "右後脚",
+    "Arrière droite",
+    "Trasera der."
+  ],
+  "coat.leftForepaw": [
+    "Front left paw",
+    "左前爪",
+    "左前足先",
+    "Avant gauche",
+    "Delantera izq."
+  ],
+  "coat.rightForepaw": [
+    "Front right paw",
+    "右前爪",
+    "右前足先",
+    "Avant droite",
+    "Delantera der."
+  ],
+  "coat.leftHindpaw": [
+    "Back left paw",
+    "左后爪",
+    "左後足先",
+    "Arrière gauche",
+    "Trasera izq."
+  ],
+  "coat.rightHindpaw": [
+    "Back right paw",
+    "右后爪",
+    "右後足先",
+    "Arrière droite",
+    "Trasera der."
+  ],
+  "coat.tailTip": [
+    "Tail tip",
+    "尾尖",
+    "しっぽの先",
+    "Bout de queue",
+    "Punta de cola"
+  ],
+  "coat.auto": [
+    "Apply",
+    "固定",
+    "固定",
+    "Appliquer",
+    "Aplicar"
+  ],
+  "coat.reset": [
+    "Reset",
+    "恢复",
+    "戻す",
+    "Rétablir",
+    "Restaurar"
+  ],
+  "coat.clear": [
+    "Reset all local colors",
+    "清除全部局部配色",
+    "部分色をすべて戻す",
+    "Réinitialiser les zones",
+    "Restaurar todas las zonas"
+  ],
+  "coat.hint": [
+    "Pick a color to override the pattern. Left and right refer to the pet.",
+    "选色覆盖局部花纹，左右以猫咪自身为准。",
+    "色を選ぶと模様を上書きします。左右はペットから見た方向です。",
+    "La couleur remplace le motif. La gauche et la droite sont celles de l’animal.",
+    "El color sustituye al patrón. Los lados son los de la mascota."
+  ],
+  "style.moonPrince": [
+    "Moon Prince",
+    "月光小王子",
+    "月の王子",
+    "Prince lunaire",
+    "Príncipe lunar"
+  ],
+  "style.matchaBun": [
+    "Matcha Bun",
+    "抹茶团子",
+    "抹茶だんご",
+    "Mochi matcha",
+    "Mochi matcha"
+  ],
+  "style.berryPudding": [
+    "Berry Milk",
+    "草莓奶冻",
+    "いちごミルク",
+    "Lait fraise",
+    "Leche fresa"
+  ],
+  "style.caramelArtist": [
+    "Caramel Art",
+    "焦糖画家",
+    "カラメル画伯",
+    "Caramel",
+    "Caramelo"
+  ],
+  "style.snowCourier": [
+    "Snow Post",
+    "雪夜信使",
+    "雪の郵便屋",
+    "Poste neige",
+    "Correo polar"
+  ],
+  "style.violetMist": [
+    "Violet Mist",
+    "紫藤花雾",
+    "藤の霧",
+    "Glycine",
+    "Glicina"
+  ],
+  "gallery.any": [
+    "All styles",
+    "不限",
+    "すべて",
+    "Tous",
+    "Todos"
+  ],
+  "gallery.classic": [
+    "Classic",
+    "经典猫",
+    "定番猫",
+    "Classiques",
+    "Clásicos"
+  ],
+  "gallery.theme": [
+    "Themed",
+    "主题猫",
+    "テーマ猫",
+    "À thème",
+    "Temáticos"
+  ],
+  "gallery.odd": [
+    "Odd eyes",
+    "异瞳猫",
+    "オッドアイ",
+    "Yeux vairons",
+    "Heterocromía"
+  ],
+  "gallery.other": [
+    "Others",
+    "其他角色",
+    "その他",
+    "Autres",
+    "Otros"
+  ],
+  "voice.alternate": [
+    "Classic pair",
+    "经典交替",
+    "定番の2種類",
+    "Duo classique",
+    "Dúo clásico"
+  ],
+  "voice.random": [
+    "Random",
+    "随机播放",
+    "ランダム",
+    "Aléatoire",
+    "Aleatorio"
+  ],
+  "voice.gentle": [
+    "Soft hello",
+    "轻声招呼",
+    "やさしい挨拶",
+    "Doux bonjour",
+    "Saludo suave"
+  ],
+  "voice.long": [
+    "Long meow",
+    "悠长撒娇",
+    "甘え声",
+    "Câlin",
+    "Mimoso"
+  ],
+  "voice.kitten": [
+    "Kitten",
+    "奶猫轻叫",
+    "子猫",
+    "Chaton",
+    "Gatito"
+  ],
+  "voice.sweet": [
+    "Sweet mew",
+    "软糯短喵",
+    "甘い声",
+    "Tendre",
+    "Dulce"
+  ],
+  "voice.trill": [
+    "Chirrup",
+    "颤音问候",
+    "トリル",
+    "Trille",
+    "Trino"
+  ],
+  "voice.low": [
+    "Mellow",
+    "慵懒低喵",
+    "低い声",
+    "Grave",
+    "Grave"
+  ],
+  "voice.listen": [
+    "Listen",
+    "试听",
+    "試聴",
+    "Écouter",
+    "Escuchar"
+  ],
+  "voice.playing": [
+    "Playing",
+    "播放中",
+    "再生中",
+    "Lecture",
+    "Sonando"
+  ],
+  "voice.tip": [
+    "Select a name to use one meow. Previewing keeps your selection.",
+    "点击名称固定使用该叫声，试听不会更改选择。",
+    "名前を選ぶと固定されます。試聴しても選択は変わりません。",
+    "Choisissez un nom pour fixer le son. L’écoute ne change pas la sélection.",
+    "Elige un nombre para fijar el sonido. Escuchar no cambia la selección."
+  ],
+  "voice.muted": [
+    "Turn on sound effects to listen.",
+    "开启音效后可以试听。",
+    "効果音を有効にすると試聴できます。",
+    "Activez les effets sonores pour écouter.",
+    "Activa los efectos para escuchar."
+  ],
+  "ui.voices": [
+    "Cat meows",
+    "猫咪叫声",
+    "猫の鳴き声",
+    "Miaulements",
+    "Maullidos"
+  ],
+  "voice.mode": [
+    "Playback",
+    "播放方式",
+    "再生方法",
+    "Lecture",
+    "Reproducción"
+  ],
+  "voice.fixed": [
+    "Use one meow",
+    "固定叫声",
+    "鳴き声を固定",
+    "Miaulement fixe",
+    "Maullido fijo"
+  ],
+  "voice.settings": [
+    "Sound and volume settings",
+    "前往通用设置调整音效和音量",
+    "効果音と音量の設定",
+    "Réglages du son et du volume",
+    "Ajustar efectos y volumen"
+  ],
+  "voice.triggers": [
+    "Triggers",
+    "互动触发",
+    "きっかけ",
+    "Interactions",
+    "Interacciones"
+  ],
+  "voice.defaults": [
+    "Default meow",
+    "默认叫声",
+    "標準の鳴き声",
+    "Son par défaut",
+    "Maullido base"
+  ],
+  "voice.click": [
+    "Click cat",
+    "点击猫咪",
+    "猫をクリック",
+    "Clic sur le chat",
+    "Clic en el gato"
+  ],
+  "voice.lift": [
+    "Pick up",
+    "拎起猫咪",
+    "抱き上げる",
+    "Soulever",
+    "Levantar"
+  ],
+  "voice.roam": [
+    "Free time",
+    "自由活动",
+    "自由行動",
+    "Temps libre",
+    "Tiempo libre"
+  ],
+  "voice.volume": [
+    "System volume",
+    "调节系统音量",
+    "システム音量",
+    "Volume système",
+    "Volumen del sistema"
+  ],
+  "voice.off": [
+    "Off",
+    "关闭",
+    "オフ",
+    "Désactivé",
+    "Desactivado"
+  ],
+  "voice.inherit": [
+    "Use default",
+    "跟随默认",
+    "標準を使う",
+    "Par défaut",
+    "Predeterminado"
+  ],
+  "voice.interval": [
+    "Meow interval",
+    "叫声间隔",
+    "鳴く間隔",
+    "Intervalle",
+    "Intervalo"
+  ],
+  "voice.awake": [
+    "Meow intervals pause during sleep.",
+    "睡觉时暂停自由活动叫声计时。",
+    "睡眠中は鳴き声のタイマーを停止します。",
+    "Les miaulements sont suspendus pendant le sommeil.",
+    "Los maullidos se pausan al dormir."
+  ],
+  "voice.liftTip": [
+    "Turn off cursor following to lift or drag the cat.",
+    "关闭跟随光标后，长按拎起，移动鼠标拖动。",
+    "追従オフで長押しして持ち上げ、ドラッグで移動。",
+    "Désactivez le suivi pour soulever et déplacer le chat.",
+    "Desactiva el seguimiento para levantar y arrastrar al gato."
+  ],
+  "voice.sleepPurr": [
+    "Purr while sleeping",
+    "睡觉时打呼噜",
+    "睡眠中のゴロゴロ音",
+    "Ronronner en dormant",
+    "Ronronear al dormir"
+  ],
+  "voice.question": [
+    "Curious mew",
+    "疑问喵？",
+    "はてな？",
+    "Intrigué",
+    "¿Miau?"
+  ],
+  "voice.drag": [
+    "Drag cat",
+    "拖动猫咪",
+    "猫をドラッグ",
+    "Déplacer",
+    "Arrastrar"
+  ],
+  "voice.drop": [
+    "Put down",
+    "放下猫咪",
+    "猫を下ろす",
+    "Reposer",
+    "Soltar"
+  ],
+  "voice.sulk": [
+    "Little huff",
+    "不满哼喵",
+    "むすっ",
+    "Bougon",
+    "Quejido"
+  ]
+}

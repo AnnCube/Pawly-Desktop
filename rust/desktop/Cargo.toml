@@ -1,0 +1,34 @@
+[package]
+name = "pawly"
+version = "0.2.0"
+edition = "2021"
+
+[dependencies]
+cat_engine = { path = ".." }
+eframe = { version = "0.31.1", default-features=false, features=["default_fonts","glow","x11","wayland"] }
+serde_json="1"
+image={version="0.25", default-features=false,features=["png","jpeg","gif","webp"]}
+base64="0.22"
+rfd="0.15"
+tray-icon="0.20"
+sys-locale="0.3"
+directories="6"
+fs2="0.4"
+auto-launch="0.5"
+fastrand = "2"
+
+[target.'cfg(not(windows))'.dependencies]
+rodio={version="0.20",default-features=false,features=["wav"]}
+
+[target.'cfg(windows)'.dependencies]
+windows={version="0.58",features=["Win32_System_Com","Win32_Media_Audio","Win32_Media_Audio_Endpoints"]}
+windows-sys={version="0.59", features=["Win32_Security","Win32_Foundation","Win32_Graphics_Gdi","Win32_UI_WindowsAndMessaging","Win32_UI_Input","Win32_UI_Input_KeyboardAndMouse","Win32_System_LibraryLoader","Win32_System_Threading","Win32_UI_Shell","Win32_Media_Audio"]}
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+[target.'cfg(target_os="linux")'.dependencies]
+gtk="0.18"
+x11rb={version="0.13",features=["screensaver","xfixes","xinput"]}
+[profile.release]
+opt-level=2
+strip=true
