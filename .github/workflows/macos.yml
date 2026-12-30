@@ -1,0 +1,76 @@
+name: macOS preview
+on:
+  push:
+    branches: [macos-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  MACOSX_DEPLOYMENT_TARGET: '12.0'
+  CARGO_TERM_COLOR: never
+jobs:
+  build:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [aarch64, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add ${{ matrix.arch }}-apple-darwin
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            rust/desktop/target
+          key: mac-v1-${{ matrix.arch }}-${{ hashFiles('rust/desktop/Cargo.lock') }}
+      - name: Compile
+        working-directory: rust/desktop
+        run: |
+          export RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$GITHUB_WORKSPACE=/pawly"
+          cargo build --locked --release --target ${{ matrix.arch }}-apple-darwin
+          cp target/${{ matrix.arch }}-apple-darwin/release/pawly ../../pawly-${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pawly-${{ matrix.arch }}
+          path: pawly-${{ matrix.arch }}
+          retention-days: 2
+  package:
+    needs: build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pawly-*
+          merge-multiple: true
+      - run: bash macos/package.sh pawly-aarch64 pawly-x86_64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pawly-macOS-universal
+          path: out/*.dmg
+          if-no-files-found: error
+      - name: Test the packaged app
+        timeout-minutes: 5
+        run: |
+          hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/PawlyDisk" out/*.dmg
+          export PAWLY_DIR="$PWD/build/mac-smoke"
+          "$RUNNER_TEMP/PawlyDisk/Pawly.app/Contents/MacOS/pawly" --smoke --yarn
+          cat "$PAWLY_DIR/integration.json"
+          test -s "$PAWLY_DIR/settings.png"
+          test -s "$PAWLY_DIR/overlay.png"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mac-smoke
+          path: |
+            build/mac-smoke/*.png
+            build/mac-smoke/*.json
+            build/mac-smoke/*.txt
+  tests:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --manifest-path rust/desktop/Cargo.toml --check
+      - run: cargo test --locked --manifest-path rust/Cargo.toml
+      - run: cargo test --locked --manifest-path rust/desktop/Cargo.toml

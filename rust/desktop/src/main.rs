@@ -167,6 +167,10 @@ impl App {
                     *bounds = area;
                 }
             }
+            #[cfg(target_os = "macos")]
+            if let Some(area) = unix::mac::work_area(self.brain.position()) {
+                *bounds = area;
+            }
             (m.min, m.max) = *bounds;
         }
         if std::mem::take(&mut self.studio.ball) || self.smoke && self.count == 2 {
@@ -196,6 +200,12 @@ impl App {
                     bounds
                 } else {
                     win::work_area(b.pos, dpi).unwrap_or(bounds)
+                };
+                #[cfg(target_os = "macos")]
+                let bounds = if b.grabbed {
+                    bounds
+                } else {
+                    unix::mac::work_area(b.pos).unwrap_or(bounds)
                 };
                 b.step(&m, bounds);
                 // Do not send the cat to another display when the pointer crosses a seam.
@@ -519,6 +529,9 @@ impl eframe::App for App {
             self.focus = true
         }
         self.focus |= !was && self.open;
+        #[cfg(target_os = "macos")]
+        let dpi = 1.; // Cocoa window and pointer coordinates are already in logical points.
+        #[cfg(not(target_os = "macos"))]
         let dpi = ctx.pixels_per_point() as f64;
         let mut m = Input {
             dt,
@@ -680,6 +693,8 @@ impl eframe::App for App {
                 },
             );
         }
+        #[cfg(target_os = "macos")]
+        unix::mac::overlays();
         let key = format!(
             "{}-{}-{}-{}-{}-{}",
             on,
@@ -782,6 +797,15 @@ fn run() -> Result<(), String> {
         persist_window: false,
         ..Default::default()
     };
+    #[cfg(target_os = "macos")]
+    {
+        use winit::platform::macos::{ActivationPolicy, EventLoopBuilderExtMacOS};
+        options.event_loop_builder = Some(Box::new(move |builder| {
+            builder
+                .with_activation_policy(ActivationPolicy::Accessory)
+                .with_activate_ignoring_other_apps(open);
+        }));
+    }
     options.viewport = options.viewport.with_icon(app_icon());
     eframe::run_native(
         "Pawly",

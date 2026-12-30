@@ -4,7 +4,7 @@ mod linux;
 #[cfg(target_os = "linux")]
 use linux::Native;
 #[cfg(target_os = "macos")]
-mod mac;
+pub(crate) mod mac;
 #[cfg(target_os = "macos")]
 use mac::Native;
 pub struct System {

@@ -50,7 +50,7 @@ pub fn tray(c: &Config) -> Option<TrayIcon> {
     TrayIconBuilder::new()
         .with_icon(tray_icon::Icon::from_rgba(p.into_raw(), 48, 48).ok()?)
         .with_tooltip("Pawly")
-        .with_menu_on_left_click(false)
+        .with_menu_on_left_click(cfg!(target_os = "macos"))
         .with_menu(Box::new(menu(c, false)))
         .build()
         .ok()
@@ -83,14 +83,16 @@ pub fn events(c: &mut Config, open: &mut bool, studio: &mut studio::Studio) {
         }
     }
     while let Ok(event) = TrayIconEvent::receiver().try_recv() {
-        if matches!(
-            event,
-            TrayIconEvent::Click {
-                button: MouseButton::Left,
-                button_state: MouseButtonState::Up,
-                ..
-            }
-        ) {
+        if !cfg!(target_os = "macos")
+            && matches!(
+                event,
+                TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    button_state: MouseButtonState::Up,
+                    ..
+                }
+            )
+        {
             *open = true
         }
     }
@@ -359,7 +361,16 @@ fn play_clip(cfg: &Value, bytes: &'static [u8]) {
                 );
             }
         }
-        #[cfg(not(windows))]
+        #[cfg(target_os = "macos")]
+        objc2::rc::autoreleasepool(|_| {
+            if let Some(sound) = unix::mac::sound(bytes) {
+                sound.setVolume(volume);
+                if sound.play() {
+                    std::thread::sleep(Duration::from_secs_f64(sound.duration() + 0.1));
+                }
+            }
+        });
+        #[cfg(target_os = "linux")]
         {
             if let Ok((_stream, handle)) = rodio::OutputStream::try_default() {
                 if let Ok(sink) = handle.play_once(std::io::Cursor::new(bytes)) {

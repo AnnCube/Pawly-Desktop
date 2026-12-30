@@ -145,7 +145,32 @@ fn stream(target: Arc<AtomicU32>) {
     }
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+fn stream(target: Arc<AtomicU32>) {
+    objc2::rc::autoreleasepool(|_| {
+        let Some(sound) = unix::mac::sound(WAV) else {
+            return;
+        };
+        sound.setLoops(true);
+        sound.setVolume(0.);
+        if !sound.play() {
+            return;
+        }
+        let mut gain = 0.;
+        loop {
+            let goal = f32::from_bits(target.load(Ordering::Relaxed));
+            gain += (goal - gain) * if goal == 0. { 0.45 } else { 0.08 };
+            if goal == 0. && gain < 0.001 {
+                break;
+            }
+            sound.setVolume(gain);
+            std::thread::sleep(Duration::from_millis(25));
+        }
+        sound.stop();
+    });
+}
+
+#[cfg(target_os = "linux")]
 fn stream(target: Arc<AtomicU32>) {
     let Ok((_stream, handle)) = rodio::OutputStream::try_default() else {
         return;
