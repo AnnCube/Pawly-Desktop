@@ -1835,7 +1835,14 @@ impl Studio {
                                 RichText::new(if c.dirty {
                                     c.l("ui.saving")
                                 } else {
-                                    format!("✓  {}", c.l("ui.saved"))
+                                    let saved = c.l("ui.saved");
+                                    if ui.fonts(|f| {
+                                        f.has_glyph(&egui::FontId::proportional(12.5), '✓')
+                                    }) {
+                                        format!("✓  {saved}")
+                                    } else {
+                                        saved
+                                    }
                                 })
                                 .size(12.5)
                                 .color(MUTED),

@@ -607,13 +607,17 @@ impl eframe::App for App {
                 !yes(&c.cfg, "showDot") || f.typing != 0,
             )
         }
+        #[cfg(windows)]
         if self.smoke && matches!(self.count, 22 | 23) {
-            #[cfg(windows)]
             self.layer
                 .snapshot(&c.dir.join("overlay.png"))
                 .expect("Windows layer verification failed");
-            #[cfg(not(windows))]
-            capture(ctx, &c.dir, "overlay", self.count == 22);
+        }
+        // Screenshot requests are applied after painting. The result may arrive
+        // two or more frames later, especially when a second viewport opens.
+        #[cfg(not(windows))]
+        if self.smoke && (17..30).contains(&self.count) {
+            capture(ctx, &c.dir, "overlay", self.count == 17 || self.count == 22);
         }
         if let Some(b) = self.ball.as_mut().filter(|_| on) {
             if f.kicked != 0 {

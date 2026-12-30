@@ -64,7 +64,7 @@ jobs:
           hdiutil attach -readonly -nobrowse -mountpoint "$RUNNER_TEMP/PawlyDisk" out/*.dmg
           export PAWLY_DIR="$PWD/build/mac-smoke"
           "$RUNNER_TEMP/PawlyDisk/Pawly.app/Contents/MacOS/pawly" --smoke --yarn
-          cat "$PAWLY_DIR/integration.json"
+          python3 -c 'import json,sys; assert json.load(open(sys.argv[1])) == {"tray":True,"settings":True,"ball":True}' "$PAWLY_DIR/integration.json"
           test -s "$PAWLY_DIR/settings.png"
           test -s "$PAWLY_DIR/overlay.png"
       - uses: actions/upload-artifact@v4
