@@ -9,45 +9,37 @@ env:
   MACOSX_DEPLOYMENT_TARGET: '12.0'
   CARGO_TERM_COLOR: never
 concurrency:
-  group: macos-preview-${{ github.ref }}
+  group: macos-universal-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  build:
-    runs-on: macos-15-intel
-    strategy:
-      fail-fast: false
-      matrix:
-        arch: [aarch64, x86_64]
+  universal:
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
-      - run: rustup target add ${{ matrix.arch }}-apple-darwin
+      - run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: cargo fmt --manifest-path rust/desktop/Cargo.toml --check
       - uses: actions/cache@v4
+        id: cache
         with:
           path: |
             ~/.cargo/registry
             rust/desktop/target
-          key: mac-v1-${{ matrix.arch }}-${{ hashFiles('rust/desktop/Cargo.lock') }}
-      - name: Compile
-        working-directory: rust/desktop
-        run: |
-          export RUSTFLAGS="--remap-path-prefix=$HOME=/build --remap-path-prefix=$GITHUB_WORKSPACE=/pawly"
-          cargo build --locked --release --target ${{ matrix.arch }}-apple-darwin
-          cp target/${{ matrix.arch }}-apple-darwin/release/pawly ../../pawly-${{ matrix.arch }}
-      - uses: actions/upload-artifact@v4
+          key: mac-v2-universal-${{ hashFiles('rust/desktop/Cargo.lock') }}
+      - uses: actions/cache/restore@v4
+        if: steps.cache.outputs.cache-hit != 'true'
         with:
-          name: pawly-${{ matrix.arch }}
-          path: pawly-${{ matrix.arch }}
-          retention-days: 2
-  package:
-    needs: build
-    runs-on: macos-15-intel
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+          path: |
+            ~/.cargo/registry
+            rust/desktop/target
+          key: mac-v1-aarch64-${{ hashFiles('rust/desktop/Cargo.lock') }}
+      - uses: actions/cache/restore@v4
+        if: steps.cache.outputs.cache-hit != 'true'
         with:
-          pattern: pawly-*
-          merge-multiple: true
-      - run: bash macos/package.sh pawly-aarch64 pawly-x86_64
+          path: |
+            ~/.cargo/registry
+            rust/desktop/target
+          key: mac-v1-x86_64-${{ hashFiles('rust/desktop/Cargo.lock') }}
+      - run: bash macos/package.sh
       - uses: actions/upload-artifact@v4
         with:
           name: Pawly-macOS-universal
@@ -70,18 +62,8 @@ jobs:
             build/mac-smoke/*.png
             build/mac-smoke/*.json
             build/mac-smoke/*.txt
-  tests:
-    runs-on: macos-15-intel
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo fmt --manifest-path rust/desktop/Cargo.toml --check
       - run: cargo test --locked --manifest-path rust/Cargo.toml
-      - uses: actions/cache/restore@v4
-        with:
-          path: |
-            ~/.cargo/registry
-            rust/desktop/target
-          key: mac-v1-x86_64-${{ hashFiles('rust/desktop/Cargo.lock') }}
+        if: always()
       - name: Desktop tests
         if: always()
         working-directory: rust/desktop
