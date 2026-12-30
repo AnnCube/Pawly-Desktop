@@ -10,7 +10,13 @@ Pawly is a customizable 3D desktop cat built with Rust and wgpu. It chases your 
 
 ## 在 Windows 上运行
 
-如果你已经有 `Pawly.exe`，直接双击启动。
+### 使用安装包
+
+从托盘退出正在运行的 Pawly，双击 `Pawly-0.2.0-Windows-x64-Setup.exe`。安装向导会在当前用户的 `%LOCALAPPDATA%\Programs\Pawly` 下安装程序，创建开始菜单入口，也可以勾选桌面快捷方式。安装后从开始菜单打开 Pawly。
+
+升级时先从托盘退出，再运行新版安装包。在 Windows 的「设置 → 应用」中卸载 Pawly 会保留个人设置和样式。使用便携版时，直接运行 `Pawly.exe` 即可。
+
+### 从源码运行
 
 从源码运行需要 Git、Rust 稳定版和 Visual Studio C++ 生成工具。在 PowerShell 中执行以下命令，首次编译会下载依赖。请克隆完整仓库，编译时会用到根目录的语言和音效文件。
 
@@ -21,6 +27,10 @@ cargo run --release --locked
 ```
 
 关闭设置窗口后，猫咪会留在桌面上。单击托盘图标可以重新打开设置，右键菜单可退出程序。按 **Ctrl + Alt + Shift + C** 可隐藏或显示猫咪。
+
+### 生成 Windows 安装包
+
+使用 x64 Windows MSVC Rust 工具链和 NSIS 3（已验证 3.13）。将 `makensis.exe` 加入 PATH 后，在仓库根目录运行 `.\installer\build.ps1`。也可通过 `-MakeNSIS` 指定编译器完整路径。脚本从桌面项目读取版本号，构建发布版并将安装包写入 `out\`。
 
 ## 和猫咪玩
 
