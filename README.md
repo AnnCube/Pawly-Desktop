@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-**[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
+**[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[下载 macOS DMG（通用预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)** · **[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 一只住在桌面上的 3D 猫咪。你移动鼠标时，它会追着光标跑，急转弯时还会滑一小段。你停下来打字时，它会自己溜达、洗脸，偶尔把毛线球拨得老远。
 
@@ -40,9 +40,11 @@ cargo run --release --locked
 
 ## 在 macOS 上运行（预览版）
 
-通用安装包面向支持 Metal 的 Apple Silicon 和 Intel Mac，最低目标版本为 macOS 12。可以[从源码构建](rust/desktop/README.md#macos)，也可以登录 GitHub，打开 [macOS 预览构建](https://github.com/AnnCube/Pawly-Desktop/actions?query=branch%3Amacos-preview)，在构建产物中下载 `Pawly-macOS-universal`。
+**[下载 macOS DMG（通用预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)**
 
-1. 解压 ZIP，打开 DMG，把 Pawly 拖入「应用程序」。推出磁盘映像，再从「应用程序」启动。预览版使用本地临时签名，未经 Apple 公证，macOS 可能阻止打开。
+通用安装包面向支持 Metal 的 Apple Silicon 和 Intel Mac，最低目标版本为 macOS 12。预览版使用临时签名，未经 Apple 公证，macOS 可能阻止打开。可在[发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-macos.1)核对 SHA-256，也可[从源码构建](rust/desktop/README.md#macos)。
+
+1. 打开 `Pawly-0.2.0-macOS-universal.dmg`，将 Pawly 拖入「应用程序」。推出磁盘映像，再从「应用程序」启动 Pawly。
 2. 点击菜单栏的肉垫图标，可以打开设置、切换样式、投放毛线球或退出。关闭设置窗口后猫咪会继续运行。按 **Control + Option + Shift + C** 显示或隐藏猫咪。
 3. 如果滚轮、触控板滚动或快捷键没有反应，请检查系统隐私设置里 Pawly 的「输入监控」权限，然后重启 Pawly。打字检测只使用按键事件计数，不记录输入内容。
 

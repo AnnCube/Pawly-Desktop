@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-**[Download Pawly for Windows x64 (v0.2.0)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [All releases](https://github.com/AnnCube/Pawly-Desktop/releases)
+**[Download Pawly for Windows x64 (v0.2.0)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[Download macOS DMG (universal preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)** · **[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [All releases](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 Pawly is a 3D desktop cat built with Rust and wgpu. Move your cursor and Pawly gives chase. Take a sharp turn and watch the paws skid. While you type, your cat might wander off, wash its face, or send a ball of yarn rolling across the desktop.
 
@@ -24,9 +24,11 @@ To update, quit Pawly from the tray and run the new installer. Uninstalling thro
 
 ## macOS preview
 
-The universal DMG targets macOS 12 and later on Apple Silicon and Intel Macs with Metal. [Build it from source](rust/desktop/README.md#macos) or download the `Pawly-macOS-universal` artifact from a [macOS preview build](https://github.com/AnnCube/Pawly-Desktop/actions?query=branch%3Amacos-preview). GitHub requires sign-in for build artifacts.
+**[Download macOS DMG (universal preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)**
 
-1. Extract the ZIP, open the DMG and drag Pawly into Applications. Eject the disk image before launching Pawly. This preview uses an ad hoc signature and has no Apple notarization. macOS may block it.
+The universal DMG targets macOS 12 and later on Apple Silicon and Intel Macs with Metal. This preview uses an ad hoc signature and has no Apple notarization. macOS may block it. See the [release notes](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-macos.1) for the SHA-256 checksum or [build from source](rust/desktop/README.md#macos).
+
+1. Open `Pawly-0.2.0-macOS-universal.dmg` and drag Pawly into Applications. Eject the disk image, then open Pawly from Applications.
 2. Click the paw in the menu bar for settings, styles, yarn and Quit. Closing settings keeps the cat running. Use **Control + Option + Shift + C** to toggle visibility.
 3. If scrolling or the shortcut does not work, check **Input Monitoring** for Pawly in your Mac’s privacy settings and restart Pawly. Typing detection uses an event count. Pawly does not record what you type.
 
