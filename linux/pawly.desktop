@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Pawly
+GenericName=Desktop cat
+GenericName[zh_CN]=桌面猫咪
+Comment=Customize your desktop cat and its activities
+Comment[zh_CN]=自定义桌面猫咪的外观与互动
+Exec=/usr/bin/pawly
+Icon=pawly
+Terminal=false
+Categories=Utility;
+Keywords=Cat;Pet;GNOME;
+StartupWMClass=pawly

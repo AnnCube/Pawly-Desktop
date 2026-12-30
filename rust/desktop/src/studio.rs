@@ -128,6 +128,7 @@ pub struct Studio {
     custom: Option<(String, egui::TextureHandle)>,
     pub login: Option<auto_launch::AutoLaunch>,
     pub startup: bool,
+    pub gnome: bool,
     pub quit: bool,
     pub ball: bool,
     pub(super) voice_defaults: bool,
@@ -1285,6 +1286,10 @@ impl Studio {
         ball: bool,
     ) -> Result<(), String> {
         if self.tab == 4 {
+            if self.gnome {
+                ui.label(c.l("ui.gnomePointer"));
+                return Ok(());
+            }
             title(ui, c.l("ui.mode"));
             let mode = if !yes(v, "hidePointer") {
                 0
@@ -1658,10 +1663,14 @@ impl Studio {
                     return Err(c.l("cursor.loginRefused").replace("{reason}", "Pawly"));
                 }
             }
-            ui.weak(
-                c.l("cursor.shortcut")
-                    .replace("{keys}", "Ctrl + Alt + Shift + C"),
-            );
+            if self.gnome {
+                ui.weak(c.l("ui.gnomeExtension"));
+            } else {
+                ui.weak(
+                    c.l("cursor.shortcut")
+                        .replace("{keys}", "Ctrl + Alt + Shift + C"),
+                );
+            }
             ui.separator();
             title(ui, c.l("look.title"));
             choices(ui, c, v, "look", "look", &["yarn", "parts"]);

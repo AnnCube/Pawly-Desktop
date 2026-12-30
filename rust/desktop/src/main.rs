@@ -4,6 +4,8 @@ use eframe::egui;
 use serde_json::{json, Value};
 use std::time::{Duration, Instant};
 mod config;
+#[cfg(target_os = "linux")]
+mod gnome;
 mod render;
 mod studio;
 #[cfg(windows)]
@@ -52,6 +54,7 @@ fn fonts(ctx: &egui::Context) {
             "/System/Library/Fonts/PingFang.ttc",
             "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
             "/usr/share/fonts/noto-cjk/NotoSansCJK-Regular.ttc",
+            "/usr/share/fonts/google-noto-sans-cjk-fonts/NotoSansCJK-Regular.ttc",
         ][..],
         &[
             "C:/Windows/Fonts/seguiemj.ttf",
@@ -123,7 +126,171 @@ struct App {
     menu_key: String,
 }
 impl App {
-    fn new(ctx: &egui::Context, c: Config, smoke: bool, open: bool) -> Self {
+    // Both the native window and the GNOME Shell worker use the same simulation.
+    fn advance(
+        &mut self,
+        ctx: &egui::Context,
+        mut m: Input,
+        away: bool,
+        time: f32,
+        dpi: f64,
+    ) -> (Input, Frame, f32, egui::Pos2) {
+        #[cfg(windows)]
+        let _ = ctx;
+        let c = &mut self.c;
+        let dt = m.dt;
+        let on = yes(&c.cfg, "enabled");
+        m.size = num(&c.cfg, "size", 72.).clamp(36., 150.) / 100.;
+        m.toy = index(TOYS, &c.cfg["toy"]);
+        m.roam = yes(&c.cfg, "hideTyping") as _;
+        m.sleep = yes(&c.cfg, "naps") as _;
+        m.cat = (c.styles[c.selected()]["animal"] == "cat") as _;
+        let settings = motion(&c.cfg);
+        if self.dpi != dpi {
+            let pos = if self.dpi > 0. && !settings.follow {
+                self.brain.position() * (self.dpi / dpi)
+            } else {
+                m.cursor
+            };
+            self.dpi = dpi;
+            self.brain.jump(pos);
+            self.independent_bounds = None;
+        }
+        // Keep roaming on the cat's display when the pointer moves to another one.
+        if settings.follow || self.brain.carrying() {
+            self.independent_bounds = None;
+        } else {
+            let bounds = self.independent_bounds.get_or_insert((m.min, m.max));
+            #[cfg(windows)]
+            if !self.smoke {
+                if let Some(area) = win::work_area(self.brain.position(), dpi) {
+                    *bounds = area;
+                }
+            }
+            (m.min, m.max) = *bounds;
+        }
+        if std::mem::take(&mut self.studio.ball) || self.smoke && self.count == 2 {
+            self.ball = if self.ball.is_some() {
+                None
+            } else {
+                Some(shell::Ball::toss(m.cursor, time))
+            }
+        }
+        #[cfg(windows)]
+        {
+            let (grab, remove) = self.yarn.input();
+            if remove {
+                self.ball = None
+            } else if grab {
+                if let Some(b) = &mut self.ball {
+                    b.grabbed = true;
+                    b.vel = Point::default();
+                }
+            }
+        }
+        if on {
+            if let Some(b) = &mut self.ball {
+                let bounds = (m.min, m.max);
+                #[cfg(windows)]
+                let bounds = if self.smoke {
+                    bounds
+                } else {
+                    win::work_area(b.pos, dpi).unwrap_or(bounds)
+                };
+                b.step(&m, bounds);
+                // Do not send the cat to another display when the pointer crosses a seam.
+                m.has_ball = (!b.grabbed
+                    && b.pos.x >= m.min.x
+                    && b.pos.x <= m.max.x
+                    && b.pos.y >= m.min.y
+                    && b.pos.y <= m.max.y) as _;
+                m.ball = b.pos;
+            }
+        }
+        self.brain.set_motion(settings);
+        let grab_enabled = on && !away && !settings.follow && !self.smoke;
+        #[cfg(windows)]
+        let pressed = self.layer.cat_press(grab_enabled, dpi);
+        #[cfg(not(windows))]
+        let pressed = {
+            let over = grab_enabled && self.model.hit_cat(m.cursor);
+            ctx.send_viewport_cmd(Cmd::MousePassthrough(!over && !self.brain.carrying()));
+            (over && m.clicks & 1 != 0).then_some(m.cursor)
+        };
+        if !grab_enabled {
+            self.brain.cancel_carry();
+        } else if let Some(at) = pressed {
+            self.brain.press_cat(at);
+        }
+        let live = on && !away && !self.smoke;
+        let cat = live && m.cat != 0;
+        if cat && shell::trigger_choice(&c.cfg, "volume") == "off" {
+            m.volume = -1.;
+        }
+        let hit = if settings.follow {
+            (m.clicks & 1 != 0 && self.model.hit_cat(m.cursor)).then_some(m.cursor)
+        } else {
+            pressed
+        };
+        let f = self.brain.step(&m);
+        let asleep = cat
+            && f.action == Action::Sleep
+            && self.model.a == Action::Sleep
+            && self.model.t >= 0.45;
+        let preview = !self.smoke
+            && self.open
+            && self
+                .studio
+                .purr_until
+                .is_some_and(|until| Instant::now() < until);
+        self.purr.update(&c.cfg, asleep, preview);
+        if cat && yes(&c.cfg, "sounds") {
+            let carrying = self.brain.carrying();
+            let roaming = self.brain.roaming() && !matches!(f.action, Action::Sleep | Action::Wake);
+            if f.action == Action::ShakeHead && f.restart != 0 {
+                self.interactions.released();
+            }
+            let event = self.interactions.step(
+                &c.cfg,
+                hit,
+                m.cursor,
+                m.buttons & 1 != 0,
+                carrying,
+                roaming,
+                dt,
+            );
+            if f.cue == Action::Meow as i32 {
+                shell::cat_call(&c.cfg, shell::resolved_voice(&c.cfg, "volume"), false);
+            } else if let Some(event) = event.filter(|e| shell::trigger_choice(&c.cfg, e) != "off")
+            {
+                if let Some(seconds) = shell::cat_call(
+                    &c.cfg,
+                    shell::resolved_voice(&c.cfg, event),
+                    event == "drop",
+                ) {
+                    self.model.calling_until = time + seconds;
+                    self.model.calling_start = time;
+                } else if event == "drop" {
+                    self.interactions.released();
+                } else if event == "drag" {
+                    self.interactions.defer_drag();
+                }
+            } else if f.cue >= 0 {
+                shell::sound(c, f.cue);
+            }
+        } else {
+            self.interactions = Default::default();
+            if live && f.cue >= 0 {
+                shell::sound(c, f.cue);
+            }
+        }
+        self.fade += ((if away { 0. } else { 1. }) - self.fade) * (1. - (-10. * dt as f32).exp());
+        let k = (m.size * f.shrink) as f32;
+        let loc = pos2(f.pos.x as f32 - 120. * k, -f.pos.y as f32 - 162. * k);
+        (m, f, k, loc)
+    }
+
+    fn new(ctx: &egui::Context, c: Config, smoke: bool, open: bool, native: bool) -> Self {
         fonts(ctx);
         let now = Instant::now();
         let mut icons = vec![texture(ctx, yarn::icon(72))];
@@ -139,8 +306,9 @@ impl App {
         }
         let mut studio = studio::Studio::default();
         studio.tab = 7;
+        studio.gnome = !native;
         studio.ball = !smoke && std::env::args().any(|arg| arg == "--yarn");
-        if !smoke {
+        if native && !smoke {
             studio.login = std::env::current_exe().ok().and_then(|p| {
                 let path = p.to_str()?;
                 let path = if cfg!(windows) {
@@ -176,9 +344,9 @@ impl App {
                 .as_ref()
                 .is_some_and(|l| l.is_enabled().unwrap_or(false));
         }
-        let tray = shell::tray(&c);
-        let sys = (!smoke).then(|| System::new(&c.dir));
-        let open = open || tray.is_none();
+        let tray = native.then(|| shell::tray(&c)).flatten();
+        let sys = (native && !smoke).then(|| System::new(&c.dir));
+        let open = open || (native && tray.is_none());
         Self {
             #[cfg(windows)]
             layer: win::Layer::new(),
@@ -375,153 +543,8 @@ impl eframe::App for App {
             c.dirty = true
         }
         let on = yes(&c.cfg, "enabled");
-        m.size = num(&c.cfg, "size", 72.).clamp(36., 150.) / 100.;
-        m.toy = index(TOYS, &c.cfg["toy"]);
-        m.roam = yes(&c.cfg, "hideTyping") as _;
-        m.sleep = yes(&c.cfg, "naps") as _;
-        m.cat = (c.styles[c.selected()]["animal"] == "cat") as _;
-        let settings = motion(&c.cfg);
-        if self.dpi != dpi {
-            let pos = if self.dpi > 0. && !settings.follow {
-                self.brain.position() * (self.dpi / dpi)
-            } else {
-                m.cursor
-            };
-            self.dpi = dpi;
-            self.brain.jump(pos);
-            self.independent_bounds = None;
-        }
-        // Keep roaming on the cat's display when the pointer moves to another one.
-        if settings.follow || self.brain.carrying() {
-            self.independent_bounds = None;
-        } else {
-            let bounds = self.independent_bounds.get_or_insert((m.min, m.max));
-            #[cfg(windows)]
-            if !self.smoke {
-                if let Some(area) = win::work_area(self.brain.position(), dpi) {
-                    *bounds = area;
-                }
-            }
-            (m.min, m.max) = *bounds;
-        }
-        if std::mem::take(&mut self.studio.ball) || self.smoke && self.count == 2 {
-            self.ball = if self.ball.is_some() {
-                None
-            } else {
-                Some(shell::Ball::toss(m.cursor, time))
-            }
-        }
-        #[cfg(windows)]
-        {
-            let (grab, remove) = self.yarn.input();
-            if remove {
-                self.ball = None
-            } else if grab {
-                if let Some(b) = &mut self.ball {
-                    b.grabbed = true;
-                    b.vel = Point::default();
-                }
-            }
-        }
-        if on {
-            if let Some(b) = &mut self.ball {
-                let bounds = (m.min, m.max);
-                #[cfg(windows)]
-                let bounds = if self.smoke {
-                    bounds
-                } else {
-                    win::work_area(b.pos, dpi).unwrap_or(bounds)
-                };
-                b.step(&m, bounds);
-                // Do not send the cat to another display when the pointer crosses a seam.
-                m.has_ball = (!b.grabbed
-                    && b.pos.x >= m.min.x
-                    && b.pos.x <= m.max.x
-                    && b.pos.y >= m.min.y
-                    && b.pos.y <= m.max.y) as _;
-                m.ball = b.pos;
-            }
-        }
-        self.brain.set_motion(settings);
-        let grab_enabled = on && !away && !settings.follow && !self.smoke;
-        #[cfg(windows)]
-        let pressed = self.layer.cat_press(grab_enabled, dpi);
-        #[cfg(not(windows))]
-        let pressed = {
-            let over = grab_enabled && self.model.hit_cat(m.cursor);
-            ctx.send_viewport_cmd(Cmd::MousePassthrough(!over && !self.brain.carrying()));
-            (over && m.clicks & 1 != 0).then_some(m.cursor)
-        };
-        if !grab_enabled {
-            self.brain.cancel_carry();
-        } else if let Some(at) = pressed {
-            self.brain.press_cat(at);
-        }
-        let live = on && !away && !self.smoke;
-        let cat = live && m.cat != 0;
-        if cat && shell::trigger_choice(&c.cfg, "volume") == "off" {
-            m.volume = -1.;
-        }
-        let hit = if settings.follow {
-            (m.clicks & 1 != 0 && self.model.hit_cat(m.cursor)).then_some(m.cursor)
-        } else {
-            pressed
-        };
-        let f = self.brain.step(&m);
-        let asleep = cat
-            && f.action == Action::Sleep
-            && self.model.a == Action::Sleep
-            && self.model.t >= 0.45;
-        let preview = !self.smoke
-            && self.open
-            && self
-                .studio
-                .purr_until
-                .is_some_and(|until| Instant::now() < until);
-        self.purr.update(&c.cfg, asleep, preview);
-        if cat && yes(&c.cfg, "sounds") {
-            let carrying = self.brain.carrying();
-            let roaming = self.brain.roaming() && !matches!(f.action, Action::Sleep | Action::Wake);
-            if f.action == Action::ShakeHead && f.restart != 0 {
-                self.interactions.released();
-            }
-            let event = self.interactions.step(
-                &c.cfg,
-                hit,
-                m.cursor,
-                m.buttons & 1 != 0,
-                carrying,
-                roaming,
-                dt,
-            );
-            if f.cue == Action::Meow as i32 {
-                shell::cat_call(&c.cfg, shell::resolved_voice(&c.cfg, "volume"), false);
-            } else if let Some(event) = event.filter(|e| shell::trigger_choice(&c.cfg, e) != "off")
-            {
-                if let Some(seconds) = shell::cat_call(
-                    &c.cfg,
-                    shell::resolved_voice(&c.cfg, event),
-                    event == "drop",
-                ) {
-                    self.model.calling_until = time + seconds;
-                    self.model.calling_start = time;
-                } else if event == "drop" {
-                    self.interactions.released();
-                } else if event == "drag" {
-                    self.interactions.defer_drag();
-                }
-            } else if f.cue >= 0 {
-                shell::sound(c, f.cue);
-            }
-        } else {
-            self.interactions = Default::default();
-            if live && f.cue >= 0 {
-                shell::sound(c, f.cue);
-            }
-        }
-        self.fade += ((if away { 0. } else { 1. }) - self.fade) * (1. - (-10. * dt as f32).exp());
-        let k = (m.size * f.shrink) as f32;
-        let loc = pos2(f.pos.x as f32 - 120. * k, -f.pos.y as f32 - 162. * k);
+        let (m, f, k, loc) = self.advance(ctx, m, away, time, dpi);
+        let c = &mut self.c;
         #[cfg(not(windows))]
         if on
             && ctx.input(|i| {
@@ -718,6 +741,10 @@ fn run() -> Result<(), String> {
         folder()?
     };
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    #[cfg(target_os = "linux")]
+    if args.iter().any(|s| s == "--gnome-worker") {
+        return gnome::worker(dir);
+    }
     let lock = fs::File::create(dir.join("desktop-rust.lock")).map_err(|e| e.to_string())?;
     if fs2::FileExt::try_lock_exclusive(&lock).is_err() {
         fs::write(dir.join("show-rust"), []).map_err(|e| e.to_string())?;
@@ -729,6 +756,12 @@ fn run() -> Result<(), String> {
     }
     #[cfg(target_os = "linux")]
     {
+        if !smoke
+            && (args.iter().any(|s| s == "--settings")
+                || std::env::var_os("WAYLAND_DISPLAY").is_some())
+        {
+            return gnome::settings(Config::load(dir)?);
+        }
         if std::env::var_os("DISPLAY").is_none() {
             return Err(
                 "Pawly needs an X11 desktop for global input and overlay positioning.".into(),
@@ -753,7 +786,7 @@ fn run() -> Result<(), String> {
     eframe::run_native(
         "Pawly",
         options,
-        Box::new(move |cc| Ok(Box::new(App::new(&cc.egui_ctx, c, smoke, open)))),
+        Box::new(move |cc| Ok(Box::new(App::new(&cc.egui_ctx, c, smoke, open, true)))),
     )
     .map_err(|e| e.to_string())
 }
@@ -782,6 +815,14 @@ fn main() {
         }))
     }
     if let Err(err) = run() {
+        eprintln!("Pawly: {err}");
+        #[cfg(target_os = "linux")]
+        if std::env::args().any(|s| s == "--gnome-worker")
+            || (std::env::var_os("DISPLAY").is_none()
+                && std::env::var_os("WAYLAND_DISPLAY").is_none())
+        {
+            std::process::exit(1);
+        }
         if std::env::args().any(|s| s == "--smoke") {
             if let Ok(dir) = folder() {
                 let _ = fs::write(dir.join("error.txt"), err);

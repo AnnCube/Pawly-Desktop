@@ -1,0 +1,8 @@
+{
+  "uuid": "pawly@anncube.github.io",
+  "name": "Pawly",
+  "description": "A 3D desktop cat for GNOME Wayland. Uses the local Pawly renderer.",
+  "shell-version": ["50"],
+  "url": "https://github.com/AnnCube/Pawly-Desktop",
+  "version": 1
+}

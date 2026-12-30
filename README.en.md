@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-**[Download Pawly for Windows x64 (v0.2.0)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · [All releases](https://github.com/AnnCube/Pawly-Desktop/releases)
+**[Download Pawly for Windows x64 (v0.2.0)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [All releases](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 Pawly is a 3D desktop cat built with Rust and wgpu. Move your cursor and Pawly gives chase. Take a sharp turn and watch the paws skid. While you type, your cat might wander off, wash its face, or send a ball of yarn rolling across the desktop.
 
@@ -21,6 +21,21 @@ The installer is unsigned, so Windows may show an unknown publisher warning. You
 Closing the settings window leaves your cat on the desktop. Click the tray icon to reopen settings or right-click it to quit. Press **Ctrl + Alt + Shift + C** to hide or show your cat.
 
 To update, quit Pawly from the tray and run the new installer. Uninstalling through **Windows Settings → Apps** keeps your settings and saved styles. If you have the portable version, run `Pawly.exe` directly.
+
+## Fedora 44 preview
+
+**[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)**
+
+The unsigned package includes Pawly and its GNOME Shell 50 extension for Wayland. You can [build the RPM](rust/desktop/README.md#fedora-44) or install the download. In the download directory, compare the SHA-256 hash with the [release notes](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-fedora.1) before installing.
+
+```bash
+sha256sum pawly-0.2.0-1.fc44.x86_64.rpm
+sudo dnf install ./pawly-0.2.0-1.fc44.x86_64.rpm
+```
+
+**Log out and back in**, then run `gnome-extensions enable pawly@anncube.github.io` or enable Pawly in Extensions. Leave Activities to see the cat. Use the paw in the top bar to open settings, toggle the yarn ball or pause Pawly. The extension starts automatically on subsequent logins.
+
+The extension uses pointer position, mouse buttons, scrolling and idle time. It does not read typed text. Click and scroll reactions depend on events reaching Shell. Wayland keeps the system cursor and uses the panel menu for shortcuts. System volume reactions are unavailable. Tray and custom cursor instructions below apply to Windows.
 
 ## Play with your cat
 
@@ -74,7 +89,7 @@ Install NSIS 3 (tested with 3.13) and add `makensis.exe` to your PATH. From the 
 
 ## Platform support
 
-Windows is the only platform tested end to end so far. The macOS and Linux ports include input and window handling, but still need native builds and hands-on testing. Linux currently requires X11 for global cursor tracking.
+Windows has been tested end to end. The Fedora 44 preview was tested on a virtual GNOME 50 Wayland desktop with XWayland disabled, including pointer tracking, yarn and the settings window. Other Wayland desktops are currently unsupported. macOS still needs native testing.
 
 For platform differences, configuration paths, and test commands, see the [desktop guide](rust/desktop/README.md) and [Rust engine notes](rust/README.md). Both are in Chinese.
 

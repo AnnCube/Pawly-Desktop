@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-**[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
+**[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 一只住在桌面上的 3D 猫咪。你移动鼠标时，它会追着光标跑，急转弯时还会滑一小段。你停下来打字时，它会自己溜达、洗脸，偶尔把毛线球拨得老远。
 
@@ -37,6 +37,21 @@ cargo run --release --locked
 ### 生成 Windows 安装包
 
 使用 x64 Windows MSVC Rust 工具链和 NSIS 3（已验证 3.13）。将 `makensis.exe` 加入 PATH 后，在仓库根目录运行 `.\installer\build.ps1`。也可通过 `-MakeNSIS` 指定编译器完整路径。脚本从桌面项目读取版本号，构建发布版并将安装包写入 `out\`。
+
+## 在 Fedora 44 上运行（预览版）
+
+**[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)**
+
+适用于 GNOME 50 + Wayland。未签名的 RPM 包含 Pawly 和 GNOME Shell 扩展，也可[从源码构建](rust/desktop/README.md#fedora-44)。在下载目录运行第一条命令，与[发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-fedora.1)上的 SHA-256 核对一致后，再执行第二条命令安装。
+
+```bash
+sha256sum pawly-0.2.0-1.fc44.x86_64.rpm
+sudo dnf install ./pawly-0.2.0-1.fc44.x86_64.rpm
+```
+
+**注销并重新登录**，再执行 `gnome-extensions enable pawly@anncube.github.io`。也可以在「扩展」应用中开启 Pawly。退出活动概览后即可看到猫咪。点击顶栏肉垫打开设置、投放毛线球或暂停桌宠。启用扩展后，登录时会自动启动。
+
+扩展读取指针位置、鼠标按键、滚动和空闲时间，不读取键入内容。Wayland 版保留系统光标，用顶栏菜单代替全局快捷键，不响应系统音量变化。点击和滚动互动取决于 Shell 收到的事件。下文的托盘、光标替换和快捷键说明适用于 Windows。
 
 ## 和猫咪玩
 
@@ -73,7 +88,7 @@ cargo run --release --locked
 
 ## 平台与版本
 
-Windows 桌面版已运行验证。macOS 和 Linux 已有输入与窗口适配代码，仍需在对应系统上完成原生构建和交互验证。平台差异、设置文件位置和测试命令见 [Pawly 桌面版说明](rust/desktop/README.md)。
+Windows 桌面版已运行验证。Fedora 44 版已在 GNOME 50 虚拟 Wayland 桌面验证跟随、毛线球和设置窗口。其他 Wayland 桌面暂未适配。平台差异和测试命令见 [Pawly 桌面版说明](rust/desktop/README.md)。
 
 ## 致谢
 

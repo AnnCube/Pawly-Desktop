@@ -41,7 +41,19 @@ cargo test --manifest-path ../Cargo.toml --release --locked
 
 编译产物位于 target/release，Windows 为 pawly.exe，macOS 和 Linux 为 pawly。
 
-Windows 使用 Rust MSVC 工具链和 Visual C++ 链接器。macOS 需要 Xcode 命令行工具，系统可能需授权输入监控。Linux 使用 X11、GTK 3、AppIndicator、ALSA 以及 XInput2、XFixes，中文显示需要系统 CJK 字体。原生 Wayland 全局跟随暂不支持。
+Windows 使用 Rust MSVC 工具链和 Visual C++ 链接器。macOS 需要 Xcode 命令行工具，系统可能需授权输入监控。Linux 的 X11 路径使用 GTK 3、AppIndicator、ALSA、XInput2 和 XFixes。中文显示需要 CJK 字体。
+
+### Fedora 44
+
+在仓库根目录执行以下命令。安装生成的 RPM 后，[按说明启用扩展](../../README.md#在-fedora-44-上运行预览版)。
+
+```bash
+sudo dnf install rust cargo gcc gcc-c++ pkgconf-pkg-config gtk3-devel libayatana-appindicator-gtk3-devel alsa-lib-devel libxkbcommon-devel wayland-devel mesa-libGL-devel desktop-file-utils rpm-build
+bash linux/build-rpm.sh
+sudo dnf install ./out/pawly-0.2.0-1.fc44.x86_64.rpm
+```
+
+在 GNOME Wayland 下，直接执行 `pawly` 打开设置。顶栏扩展启动 `pawly --gnome-worker`，通过匿名管道传递指针状态和画面。扩展负责合成猫咪与毛线球，Rust 负责渲染、行为和声音。若只看到设置，执行 `gnome-extensions info pawly@anncube.github.io` 检查是否为 ACTIVE。卸载前运行 `gnome-extensions disable pawly@anncube.github.io`，再运行 `sudo dnf remove pawly`。
 
 可执行文件支持 --background 启动到托盘，--yarn 在启动时投放毛线球。毛球使用 yarn.rs 实时计算三维绕线、光照和遮挡，根据实际位移滚动。应用窗口和托盘使用猫咪肉垫图标，毛线球光标仍使用三维模型渲染的静态图标。Windows 版毛球使用独立分层窗口，鼠标跨屏不会带走它。拖动毛球可以将它移到另一块屏幕。--smoke 必须同时设置独立的 PAWLY_DIR，使用模拟轨迹绘制并保存 overlay.png、settings.png、pads.png、cursor.png、motion.png、wheel.png 和 integration.json，Windows 还会记录关闭和重开设置前后的 yarn-*.png，然后自动退出。设置页截图通过主窗口重放同一个设置组件取得，便于检查控件和配色。测试不会接管系统光标。
 
@@ -50,4 +62,4 @@ Windows 使用 Rust MSVC 工具链和 Visual C++ 链接器。macOS 需要 Xcode 
 - 共用部分在 main.rs、studio.rs、config.rs、shell.rs 和 render.rs，覆盖窗口与设置、样式、动画、托盘菜单、毛球物理、声音调度和配置存取。
 - win.rs 处理 Win32 鼠标原始输入、最近输入时间、快捷键、Core Audio、全屏状态和光标替换。只更换普通箭头和后台忙碌箭头，退出时恢复系统方案。使用独立守护进程处理异常退出。
 - unix.rs 和 unix/ 下的适配层处理 X11、Core Graphics、快捷键、鼠标和桌面光标浮层。浮层无法完整复现 Windows 只替换箭头的行为。系统音量变化、忙碌指针、菜单缩小及全屏检测目前仅在 Windows 实现。
-- Windows 已运行验证。macOS 与 Linux 的输入模块已在开发机上做独立类型检查，仍需各自原生构建、桌面授权和交互验证。
+- Windows 已运行验证。Fedora 44 在 GNOME Shell 50.7 虚拟 Wayland 会话中验证，关闭了 XWayland。macOS 仍需原生构建和交互验证。

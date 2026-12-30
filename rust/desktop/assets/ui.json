@@ -1,4 +1,18 @@
 {
+  "ui.gnomePointer": [
+    "GNOME Wayland uses the system pointer. Pawly follows it without replacing it.",
+    "GNOME Wayland 使用系统光标。猫咪可以跟随它，暂不支持替换光标。",
+    "GNOME Wayland ではシステムのポインターをそのまま追いかけます。",
+    "Sous GNOME Wayland, Pawly suit le pointeur système sans le remplacer.",
+    "En GNOME Wayland, Pawly sigue el puntero del sistema sin sustituirlo."
+  ],
+  "ui.gnomeExtension": [
+    "Enable Pawly in GNOME Extensions, then use the paw icon in the top bar to start or pause your cat.",
+    "在 GNOME「扩展」中启用 Pawly，再用顶栏肉垫图标启动或暂停猫咪。",
+    "GNOME 拡張機能で Pawly を有効にし、上部バーの肉球から起動または一時停止します。",
+    "Activez Pawly dans Extensions GNOME puis utilisez la patte de la barre supérieure.",
+    "Activa Pawly en Extensiones de GNOME y usa la huella de la barra superior."
+  ],
   "ui.library": [
     "Style library",
     "样式库",
