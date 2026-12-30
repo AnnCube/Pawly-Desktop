@@ -1,5 +1,7 @@
 # Pawly
 
+**简体中文** · [English](README.en.md)
+
 **[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 一只住在桌面上的 3D 猫咪。你移动鼠标时，它会追着光标跑，急转弯时还会滑一小段。你停下来打字时，它会自己溜达、洗脸，偶尔把毛线球拨得老远。
