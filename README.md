@@ -1,5 +1,7 @@
 # Pawly
 
+**[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
+
 一只住在桌面上的 3D 猫咪。你移动鼠标时，它会追着光标跑，急转弯时还会滑一小段。你停下来打字时，它会自己溜达、洗脸，偶尔把毛线球拨得老远。
 
 Pawly is a customizable 3D desktop cat built with Rust and wgpu. It chases your cursor, plays with toys and wanders off for a nap.
@@ -11,6 +13,8 @@ Pawly is a customizable 3D desktop cat built with Rust and wgpu. It chases your 
 ## 在 Windows 上运行
 
 ### 使用安装包
+
+安装包尚未签名，Windows 可能提示未知发布者。可在 [v0.2.0 发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0) 查看 SHA-256 校验值。
 
 从托盘退出正在运行的 Pawly，双击 `Pawly-0.2.0-Windows-x64-Setup.exe`。安装向导会在当前用户的 `%LOCALAPPDATA%\Programs\Pawly` 下安装程序，创建开始菜单入口，也可以勾选桌面快捷方式。安装后从开始菜单打开 Pawly。
 
