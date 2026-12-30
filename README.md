@@ -8,7 +8,7 @@ Pawly is a customizable 3D desktop cat built with Rust and wgpu. It chases your 
 
 [运行与设置](rust/desktop/README.md) · [Rust 引擎](rust/README.md)
 
-![Pawly 样式库，选中焦糖画家，右侧可旋转预览猫咪和试播动作](docs/pawly-styles.png)
+![焦糖画家追着发条老鼠光标跑，急转时滑出一小段再回头追](docs/pawly-chase.gif)
 
 ## 在 Windows 上运行
 
@@ -38,6 +38,12 @@ cargo run --release --locked
 
 ## 和猫咪玩
 
+| 橘子酱拨毛线球 | 抹茶团子洗脸 | 紫藤花雾扑羽毛 |
+| :---: | :---: | :---: |
+| ![橘猫交替伸出前爪拨动毛线球](docs/pawly-yarn.gif) | ![抹茶团子闭上眼睛，抬起爪子擦脸](docs/pawly-wash.gif) | ![紫藤花雾伸爪去够晃动的羽毛](docs/pawly-feather.gif) |
+
+想看自己的猫咪做这些动作？在设置右侧的「动作预览」里点「毛线球」「洗脸」或「羽毛」，拖动猫咪还能换个角度看。
+
 | 想做什么 | 怎么操作 |
 | --- | --- |
 | 让猫咪追光标 | 打开顶部的「跟随光标」。等它追到身边再点击，够得着时它才会拍爪。 |
@@ -55,6 +61,8 @@ cargo run --release --locked
 ![追赶与活动设置，包含速度、刹车距离、起跑和停止距离以及自由活动等待时间](docs/pawly-motion.png)
 
 ## 换个模样，听听它的声音
+
+![Pawly 样式库，选中焦糖画家，右侧可旋转预览猫咪和试播动作](docs/pawly-styles.png)
 
 - **样式库**提供 25 套预设。选一套喜欢的再编辑，修改会存进「我的样式」，原预设仍然保留。
 - **外观**支持 21 处毛色调整，可分别设置左右眼和瞳孔的颜色，还能给鼻子、肉垫配色。头顶、颈部、双耳和尾巴最多可同时佩戴五件配饰。
