@@ -6,7 +6,9 @@ use std::sync::{
 };
 
 const WAV: &[u8] = include_bytes!("../assets/sleep-purr.wav");
+#[cfg(any(test, not(target_os = "macos")))]
 const RATE: usize = 24000;
+#[cfg(any(test, not(target_os = "macos")))]
 const BLOCK: usize = RATE / 40;
 
 pub fn enabled(cfg: &Value) -> bool {
@@ -49,11 +51,13 @@ impl Drop for Player {
     }
 }
 
+#[cfg(any(test, not(target_os = "macos")))]
 #[derive(Default)]
 struct Loop {
     offset: usize,
     gain: f32,
 }
+#[cfg(any(test, not(target_os = "macos")))]
 impl Loop {
     fn fill(&mut self, out: &mut [i16], target: f32) -> bool {
         if target == 0. && self.gain == 0. {

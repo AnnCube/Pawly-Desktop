@@ -2073,10 +2073,6 @@ fn motion_controls(ui: &mut Ui, c: &Config, v: &mut Value) {
 }
 
 fn wheel_controls(ui: &mut Ui, c: &Config, v: &mut Value) -> Option<usize> {
-    #[cfg(target_os = "macos")]
-    if !unix::mac::wheel_active() {
-        ui.label(c.l("ui.macScroll"));
-    }
     let wheel = motion(v).wheel;
     if let Some(x) = parameter(
         ui,
@@ -2195,6 +2191,10 @@ fn wheel_controls(ui: &mut Ui, c: &Config, v: &mut Value) -> Option<usize> {
             preview = Some(0);
         }
     });
+    #[cfg(target_os = "macos")]
+    if !unix::mac::wheel_active() {
+        ui.label(c.l("ui.macScroll"));
+    }
     preview
 }
 fn routine_controls(ui: &mut Ui, c: &Config, v: &mut Value, ball: bool) {
