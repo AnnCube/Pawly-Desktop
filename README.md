@@ -2,7 +2,7 @@
 
 **简体中文** · [English](README.en.md)
 
-**[下载 Windows 64 位安装包（v0.2.0）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[下载 macOS DMG（通用预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)** · **[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
+**[下载 Windows 64 位安装包（v0.2.1）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/Pawly-0.2.1-Windows-x64-Setup.exe)** · **[下载 macOS DMG（通用预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/Pawly-0.2.1-macOS-universal.dmg)** · **[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/pawly-0.2.1-1.fc44.x86_64.rpm)** · [查看所有版本](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 一只住在桌面上的 3D 猫咪。你移动鼠标时，它会追着光标跑，急转弯时还会滑一小段。你停下来打字时，它会自己溜达、洗脸，偶尔把毛线球拨得老远。
 
@@ -16,9 +16,9 @@ Pawly is a customizable 3D desktop cat built with Rust and wgpu. It chases your 
 
 ### 使用安装包
 
-安装包尚未签名，Windows 可能提示未知发布者。可在 [v0.2.0 发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0) 查看 SHA-256 校验值。
+安装包尚未签名，Windows 可能提示未知发布者。可在 [v0.2.1 发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.1) 查看 SHA-256 校验值。
 
-从托盘退出正在运行的 Pawly，双击 `Pawly-0.2.0-Windows-x64-Setup.exe`。安装向导会在当前用户的 `%LOCALAPPDATA%\Programs\Pawly` 下安装程序，创建开始菜单入口，也可以勾选桌面快捷方式。安装后从开始菜单打开 Pawly。
+从托盘退出正在运行的 Pawly，双击 `Pawly-0.2.1-Windows-x64-Setup.exe`。安装向导会在当前用户的 `%LOCALAPPDATA%\Programs\Pawly` 下安装程序，创建开始菜单入口，也可以勾选桌面快捷方式。安装后从开始菜单打开 Pawly。
 
 升级时先从托盘退出，再运行新版安装包。在 Windows 的「设置 → 应用」中卸载 Pawly 会保留个人设置和样式。使用便携版时，直接运行 `Pawly.exe` 即可。
 
@@ -40,23 +40,23 @@ cargo run --release --locked
 
 ## 在 macOS 上运行（预览版）
 
-**[下载 macOS DMG（通用预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)**
+**[下载 macOS DMG（通用预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/Pawly-0.2.1-macOS-universal.dmg)**
 
-通用安装包面向支持 Metal 的 Apple Silicon 和 Intel Mac，最低目标版本为 macOS 12。预览版使用临时签名，未经 Apple 公证，macOS 可能阻止打开。可在[发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-macos.1)核对 SHA-256，也可[从源码构建](rust/desktop/README.md#macos)。
+通用安装包面向支持 Metal 的 Apple Silicon 和 Intel Mac，最低目标版本为 macOS 12。预览版使用临时签名，未经 Apple 公证，macOS 可能阻止打开。可在[发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.1)核对 SHA-256，也可[从源码构建](rust/desktop/README.md#macos)。
 
-1. 打开 `Pawly-0.2.0-macOS-universal.dmg`，将 Pawly 拖入「应用程序」。推出磁盘映像，再从「应用程序」启动 Pawly。
+1. 打开 `Pawly-0.2.1-macOS-universal.dmg`，将 Pawly 拖入「应用程序」。推出磁盘映像，再从「应用程序」启动 Pawly。
 2. 点击菜单栏的肉垫图标，可以打开设置、切换样式、投放毛线球或退出。关闭设置窗口后猫咪会继续运行。按 **Control + Option + Shift + C** 显示或隐藏猫咪。
 3. 如果滚轮、触控板滚动或快捷键没有反应，请检查系统隐私设置里 Pawly 的「输入监控」权限，然后重启 Pawly。打字检测只使用按键事件计数，不记录输入内容。
 
 ## 在 Fedora 44 上运行（预览版）
 
-**[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)**
+**[下载 Fedora 44 RPM（x86_64 预览版）](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/pawly-0.2.1-1.fc44.x86_64.rpm)**
 
-适用于 GNOME 50 + Wayland。未签名的 RPM 包含 Pawly 和 GNOME Shell 扩展，也可[从源码构建](rust/desktop/README.md#fedora-44)。在下载目录运行第一条命令，与[发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-fedora.1)上的 SHA-256 核对一致后，再执行第二条命令安装。
+适用于 GNOME 50 + Wayland。未签名的 RPM 包含 Pawly 和 GNOME Shell 扩展，也可[从源码构建](rust/desktop/README.md#fedora-44)。在下载目录运行第一条命令，与[发布页](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.1)上的 SHA-256 核对一致后，再执行第二条命令安装。
 
 ```bash
-sha256sum pawly-0.2.0-1.fc44.x86_64.rpm
-sudo dnf install ./pawly-0.2.0-1.fc44.x86_64.rpm
+sha256sum pawly-0.2.1-1.fc44.x86_64.rpm
+sudo dnf install ./pawly-0.2.1-1.fc44.x86_64.rpm
 ```
 
 **注销并重新登录**，再执行 `gnome-extensions enable pawly@anncube.github.io`。也可以在「扩展」应用中开启 Pawly。退出活动概览后即可看到猫咪。点击顶栏肉垫打开设置、投放毛线球或暂停桌宠。启用扩展后，登录时会自动启动。
@@ -65,7 +65,7 @@ sudo dnf install ./pawly-0.2.0-1.fc44.x86_64.rpm
 
 ## 和猫咪玩
 
-**新版小睡（尚未发布）**　默认情况下，猫咪每次随机睡 20～60 秒。即使鼠标一直没动，它也会自己醒来，伸个懒腰，再继续闲逛。醒来后会重新计时，避免马上又睡着。如果你在「玩耍与休息」里自定义了小睡时长，猫咪仍按你的设置睡觉。
+**v0.2.1 小睡更新**　默认情况下，猫咪每次随机睡 20～60 秒。即使鼠标一直没动，它也会自己醒来，伸个懒腰，再继续闲逛。醒来后会重新计时，避免马上又睡着。如果你在「玩耍与休息」里自定义了小睡时长，猫咪仍按你的设置睡觉。
 
 | 橘子酱拨毛线球 | 抹茶团子洗脸 | 紫藤花雾扑羽毛 |
 | :---: | :---: | :---: |

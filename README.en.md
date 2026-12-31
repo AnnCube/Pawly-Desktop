@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · **English**
 
-**[Download Pawly for Windows x64 (v0.2.0)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0/Pawly-0.2.0-Windows-x64-Setup.exe)** · **[Download macOS DMG (universal preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)** · **[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)** · [All releases](https://github.com/AnnCube/Pawly-Desktop/releases)
+**[Download Pawly for Windows x64 (v0.2.1)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/Pawly-0.2.1-Windows-x64-Setup.exe)** · **[Download macOS DMG (universal preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/Pawly-0.2.1-macOS-universal.dmg)** · **[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/pawly-0.2.1-1.fc44.x86_64.rpm)** · [All releases](https://github.com/AnnCube/Pawly-Desktop/releases)
 
 Pawly is a 3D desktop cat built with Rust and wgpu. Move your cursor and Pawly gives chase. Take a sharp turn and watch the paws skid. While you type, your cat might wander off, wash its face, or send a ball of yarn rolling across the desktop.
 
@@ -13,10 +13,10 @@ Pawly is a 3D desktop cat built with Rust and wgpu. Move your cursor and Pawly g
 ### Install Pawly
 
 1. If Pawly is already running, quit it from the system tray.
-2. Run `Pawly-0.2.0-Windows-x64-Setup.exe`. The installer adds a Start menu entry and offers an optional desktop shortcut. It installs to `%LOCALAPPDATA%\Programs\Pawly` for your account only.
+2. Run `Pawly-0.2.1-Windows-x64-Setup.exe`. The installer adds a Start menu entry and offers an optional desktop shortcut. It installs to `%LOCALAPPDATA%\Programs\Pawly` for your account only.
 3. Open Pawly from the Start menu and choose a cat from the **Style library**.
 
-The installer is unsigned, so Windows may show an unknown publisher warning. You can check the SHA-256 checksum on the [v0.2.0 release page](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0).
+The installer is unsigned, so Windows may show an unknown publisher warning. You can check the SHA-256 checksum on the [v0.2.1 release page](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.1).
 
 Closing the settings window leaves your cat on the desktop. Click the tray icon to reopen settings or right-click it to quit. Press **Ctrl + Alt + Shift + C** to hide or show your cat.
 
@@ -24,23 +24,23 @@ To update, quit Pawly from the tray and run the new installer. Uninstalling thro
 
 ## macOS preview
 
-**[Download macOS DMG (universal preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-macos.1/Pawly-0.2.0-macOS-universal.dmg)**
+**[Download macOS DMG (universal preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/Pawly-0.2.1-macOS-universal.dmg)**
 
-The universal DMG targets macOS 12 and later on Apple Silicon and Intel Macs with Metal. This preview uses an ad hoc signature and has no Apple notarization. macOS may block it. See the [release notes](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-macos.1) for the SHA-256 checksum or [build from source](rust/desktop/README.md#macos).
+The universal DMG targets macOS 12 and later on Apple Silicon and Intel Macs with Metal. This preview uses an ad hoc signature and has no Apple notarization. macOS may block it. See the [release notes](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.1) for the SHA-256 checksum or [build from source](rust/desktop/README.md#macos).
 
-1. Open `Pawly-0.2.0-macOS-universal.dmg` and drag Pawly into Applications. Eject the disk image, then open Pawly from Applications.
+1. Open `Pawly-0.2.1-macOS-universal.dmg` and drag Pawly into Applications. Eject the disk image, then open Pawly from Applications.
 2. Click the paw in the menu bar for settings, styles, yarn and Quit. Closing settings keeps the cat running. Use **Control + Option + Shift + C** to toggle visibility.
 3. If scrolling or the shortcut does not work, check **Input Monitoring** for Pawly in your Mac’s privacy settings and restart Pawly. Typing detection uses an event count. Pawly does not record what you type.
 
 ## Fedora 44 preview
 
-**[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.0-fedora.1/pawly-0.2.0-1.fc44.x86_64.rpm)**
+**[Download Fedora 44 RPM (x86_64 preview)](https://github.com/AnnCube/Pawly-Desktop/releases/download/v0.2.1/pawly-0.2.1-1.fc44.x86_64.rpm)**
 
-The unsigned package includes Pawly and its GNOME Shell 50 extension for Wayland. You can [build the RPM](rust/desktop/README.md#fedora-44) or install the download. In the download directory, compare the SHA-256 hash with the [release notes](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.0-fedora.1) before installing.
+The unsigned package includes Pawly and its GNOME Shell 50 extension for Wayland. You can [build the RPM](rust/desktop/README.md#fedora-44) or install the download. In the download directory, compare the SHA-256 hash with the [release notes](https://github.com/AnnCube/Pawly-Desktop/releases/tag/v0.2.1) before installing.
 
 ```bash
-sha256sum pawly-0.2.0-1.fc44.x86_64.rpm
-sudo dnf install ./pawly-0.2.0-1.fc44.x86_64.rpm
+sha256sum pawly-0.2.1-1.fc44.x86_64.rpm
+sudo dnf install ./pawly-0.2.1-1.fc44.x86_64.rpm
 ```
 
 **Log out and back in**, then run `gnome-extensions enable pawly@anncube.github.io` or enable Pawly in Extensions. Leave Activities to see the cat. Use the paw in the top bar to open settings, toggle the yarn ball or pause Pawly. The extension starts automatically on subsequent logins.
@@ -49,7 +49,7 @@ The extension uses pointer position, mouse buttons, scrolling and idle time. It 
 
 ## Play with your cat
 
-**Nap update (unreleased)** — By default, each nap now lasts a random 20–60 seconds. Even if the pointer stays still, your cat wakes up, stretches and goes back to exploring. The nap timer resets on waking, so your cat stays awake for a while. Custom nap durations in **Play & rest** still apply.
+**Nap update in v0.2.1** — By default, each nap now lasts a random 20–60 seconds. Even if the pointer stays still, your cat wakes up, stretches and goes back to exploring. The nap timer resets on waking, so your cat stays awake for a while. Custom nap durations in **Play & rest** still apply.
 
 | Marmalade bats the yarn | Matcha Bun washes up | Violet Mist catches a feather |
 | :---: | :---: | :---: |
