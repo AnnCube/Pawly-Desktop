@@ -45,7 +45,7 @@ Windows 使用 Rust MSVC 工具链和 Visual C++ 链接器。macOS 需要 Xcode 
 
 ### macOS
 
-使用安装了 Xcode 命令行工具和 Rust 的 Mac。在仓库根目录运行下列命令，即可生成 `out/Pawly-0.2.0-macOS-universal.dmg`。脚本使用 lipo 合并 Apple Silicon 和 Intel 可执行文件，完成临时签名后校验应用与磁盘映像。
+使用安装了 Xcode 命令行工具和 Rust 的 Mac。在仓库根目录运行下列命令，即可生成 `out/Pawly-0.2.1-macOS-universal.dmg`。脚本使用 lipo 合并 Apple Silicon 和 Intel 可执行文件，完成临时签名后校验应用与磁盘映像。
 
 ```bash
 rustup target add aarch64-apple-darwin x86_64-apple-darwin
@@ -61,7 +61,7 @@ bash macos/package.sh
 ```bash
 sudo dnf install rust cargo gcc gcc-c++ pkgconf-pkg-config gtk3-devel libayatana-appindicator-gtk3-devel alsa-lib-devel libxkbcommon-devel wayland-devel mesa-libGL-devel desktop-file-utils rpm-build
 bash linux/build-rpm.sh
-sudo dnf install ./out/pawly-0.2.0-1.fc44.x86_64.rpm
+sudo dnf install ./out/pawly-0.2.1-1.fc44.x86_64.rpm
 ```
 
 在 GNOME Wayland 下，直接执行 `pawly` 打开设置。顶栏扩展启动 `pawly --gnome-worker`，通过匿名管道传递指针状态和画面。扩展负责合成猫咪与毛线球，Rust 负责渲染、行为和声音。若只看到设置，执行 `gnome-extensions info pawly@anncube.github.io` 检查是否为 ACTIVE。卸载前运行 `gnome-extensions disable pawly@anncube.github.io`，再运行 `sudo dnf remove pawly`。
