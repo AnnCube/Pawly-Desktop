@@ -49,6 +49,8 @@ The extension uses pointer position, mouse buttons, scrolling and idle time. It 
 
 ## Play with your cat
 
+**Nap update (unreleased)** — By default, each nap now lasts a random 20–60 seconds. Even if the pointer stays still, your cat wakes up, stretches and goes back to exploring. The nap timer resets on waking, so your cat stays awake for a while. Custom nap durations in **Play & rest** still apply.
+
 | Marmalade bats the yarn | Matcha Bun washes up | Violet Mist catches a feather |
 | :---: | :---: | :---: |
 | ![Marmalade bats a ball of yarn between its paws](docs/pawly-yarn.gif) | ![Matcha Bun closes its eyes and wipes its face with a paw](docs/pawly-wash.gif) | ![Violet Mist reaches for a bobbing feather](docs/pawly-feather.gif) |

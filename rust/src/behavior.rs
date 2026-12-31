@@ -167,6 +167,7 @@ enum Activity {
     Toy,
     Stretch,
     Nap,
+    Waking,
 }
 /// Scroll events supply angular momentum; the threshold counts full
 /// revolutions in either direction, not wheel detents.
@@ -342,6 +343,7 @@ pub struct Behavior {
     activity: Activity,
     habit: Option<Habit>,
     deadline: f64,
+    last_nap: f64,
     next_toy: f64,
     next_yarn: f64,
     stretch_at: f64,
@@ -984,14 +986,12 @@ impl Behavior {
         } else if f.action == Sleep && f.idle < 0.1 {
             f.play(Wake)
         } else if self.motion.idle_seconds.is_some() || self.motion.routine.is_some() {
-            // A long custom wait must not be bypassed by legacy toy/nap timers.
+            // A long custom wait must not be bypassed by legacy toy timers.
             f.play(if self.motion.routine.is_none() && f.idle > 6. {
                 Sit
             } else {
                 Idle
             })
-        } else if f.idle > if m.toy == 0 { 40. } else { 80. } && m.sleep != 0 {
-            f.play(Sleep)
         } else if m.has_ball == 0 && m.toy != 0 && f.calm > self.play_from {
             if f.calm < self.play_from + self.play_for {
                 f.play(Play)
@@ -1089,19 +1089,41 @@ impl Behavior {
         // Count the extra waiting time separately from time spent free.
         let extra_wait =
             (self.motion.idle_seconds.unwrap_or(0.) - if ball.is_some() { 2. } else { 6. }).max(0.);
-        if m.sleep != 0
-            && f.calm - extra_wait
-                > if m.toy == 0 && ball.is_none() {
-                    40.
-                } else {
-                    80.
-                }
-        {
+        // Keep the cursor idle timer intact so waking never triggers a return
+        // to the pointer. Only time spent awake counts towards the next nap.
+        let awake = (f.calm - extra_wait).min(now - self.last_nap);
+        let nap_after = if m.toy == 0 && ball.is_none() {
+            40.
+        } else {
+            80.
+        };
+        if self.activity == A::Nap {
+            self.last_nap = now;
+            if m.sleep != 0 && now < self.deadline {
+                f.play(Sleep);
+            } else {
+                self.activity = A::Waking;
+                self.deadline = now + f64::from(Wake.duration().unwrap());
+                f.restart(Wake);
+            }
+            return;
+        }
+        if self.activity == A::Waking {
+            if now >= self.deadline {
+                self.start_stretch(f);
+            }
+            return;
+        }
+        if m.sleep != 0 && awake > nap_after {
             self.activity = A::Nap;
+            self.last_nap = now;
+            self.deadline = now + self.random(20., 60.);
             f.batting = 0;
             self.taps = 0;
-        } else if self.activity == A::Nap || self.activity == A::Stretch && m.elapsed as f32 >= 1.3
-        {
+            f.restart(Sleep);
+            return;
+        }
+        if self.activity == A::Stretch && now >= self.deadline {
             self.pause(f, m, false)
         } else if self.activity == A::Toy && (m.toy == 0 || now >= self.deadline) {
             self.next_toy = now + self.random(14., 26.);
@@ -1153,15 +1175,12 @@ impl Behavior {
             self.activity = A::Toy;
             self.deadline = now + self.random(14., 20.);
         } else if deciding && !wander && now >= self.stretch_at {
-            self.activity = A::Stretch;
-            self.stretch_at = now + self.random(20., 36.);
-            f.restart(Stretch)
+            self.start_stretch(f)
         } else if deciding {
             self.plan_walk(f, m, k, range);
         }
         self.walk_or_watch(f, m, k);
         match self.activity {
-            A::Nap => f.play(Sleep),
             A::Toy => f.play(Play),
             A::Rest => {
                 if m.cat != 0 {
@@ -1172,6 +1191,12 @@ impl Behavior {
             }
             _ => (),
         }
+    }
+    fn start_stretch(&mut self, f: &mut Frame) {
+        self.activity = Activity::Stretch;
+        self.deadline = self.clock + f64::from(Stretch.duration().unwrap());
+        self.stretch_at = self.clock + self.random(20., 36.);
+        f.restart(Stretch);
     }
     fn plan_walk(&mut self, f: &Frame, m: &Input, k: f64, range: f64) {
         use Activity as A;
@@ -1319,6 +1344,80 @@ mod motion_tests {
             ..Default::default()
         }
     }
+    #[test]
+    fn default_naps_vary_and_wake_into_stretch_then_roaming() {
+        for (follow, toy, wait) in [(false, 1, 80.), (true, 0, 40.)] {
+            let mut cat = Behavior::new(7024);
+            let mut m = sample();
+            m.toy = toy;
+            cat.set_motion(Motion {
+                follow,
+                ..Default::default()
+            });
+            let mut durations = vec![];
+            let mut since = 0.;
+            let mut woke_at = 0.;
+            let mut resumed = false;
+            for _ in 0..30000 {
+                let previous = cat.frame.action;
+                let f = cat.step(&m);
+                if previous != f.action {
+                    let duration = cat.clock - since;
+                    match previous {
+                        Sleep => {
+                            assert_eq!(f.action, Wake);
+                            assert!((20.0..=60.0 + m.dt).contains(&duration));
+                            durations.push(duration);
+                            woke_at = cat.clock;
+                        }
+                        Wake => {
+                            assert_eq!(f.action, Stretch);
+                            assert!((duration - 0.9).abs() <= m.dt);
+                        }
+                        Stretch if !durations.is_empty() && !resumed => {
+                            assert!((duration - 1.3).abs() <= m.dt);
+                            assert!(cat.activity == Activity::Rest);
+                            resumed = true;
+                        }
+                        _ => (),
+                    }
+                    if f.action == Sleep {
+                        if durations.is_empty() {
+                            assert!((cat.clock - wait).abs() <= m.dt * 1.01);
+                        } else {
+                            assert!(resumed && cat.clock - woke_at >= wait - m.dt);
+                        }
+                        resumed = false;
+                    }
+                    since = cat.clock;
+                    m.elapsed = 0.;
+                }
+                m.elapsed += m.dt;
+                if durations.len() == 2 && resumed {
+                    break;
+                }
+            }
+            assert_eq!(durations.len(), 2);
+            assert_ne!(durations[0], durations[1]);
+            assert!(resumed);
+        }
+    }
+
+    #[test]
+    fn default_nap_can_be_interrupted() {
+        let mut cat = Behavior::new(7);
+        let mut m = sample();
+        m.toy = 0;
+        for _ in 0..2700 {
+            cat.step(&m);
+        }
+        assert_eq!(cat.frame.action, Sleep);
+        m.cursor.x += 100.;
+        m.elapsed = 5.;
+        assert_ne!(cat.step(&m).action, Sleep);
+        assert!(cat.activity == Activity::None);
+    }
+
     #[test]
     fn custom_habits_expire_and_yield_to_pointer() {
         for h in HABITS {
